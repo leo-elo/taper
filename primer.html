@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Primer">
+	<meta property="og:author" content="Chen Hsieh">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Chen Hsieh for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/primer.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/primer.html">
+	<title>Primer (Taper #17)</title>
+
+<!-- “Primer” Copyright (C) 2026 Chen Hsieh
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/primer.html
+
+Primer is the coat you put down so the next one has something to
+hold. It is covered as soon as it dries.
+
+Two, three, five, seven. Each line painted twice.
+
+I like arithmetic, and I like things that go in layers. I like work
+that does not show, which is a hard thing to keep liking in a world
+that counts names.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="just_in_case.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="seventeen_spellings.html">&gt;&gt;</a><br>
+		<a href="primer.html">“Primer”</a> by
+		<a href="about.html#hsieh">Chen Hsieh</a>
+	</h1>
+</header>
+
+<div id=p></div>
+<script>
+document.write("<style>body{background:#f7f6f2;}#p{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:92%;font:1.5em/2.7 Georgia,serif;margin:0;color:#161512}p{margin:0;cursor:pointer;user-select:none;-webkit-touch-callout:none;transform:translateY(calc((1 - max(var(--v,0),var(--w,0)))*.6em));transition:transform .2s}i{color:#b0ab9b}u{position:absolute;left:0;right:0;top:64%;font:italic .5em/1 Georgia,serif;color:#8a8576;text-decoration:none;transform:rotate(-2deg);opacity:calc(1 - var(--v,0)*3)}</style>")
+A="Start over.~First coat.|Nobody is watching.~Nobody sees it.|I got it wrong first.~Everything you see needs it.|None of this ever stayed up alone.~I painted this over something worth keeping.".split("|").map(s=>s.split("~").map(t=>t.split(" ")))
+K="taper17.primer";N=[];H=[];V=A.map(_=>0);W=A.map(_=>0);P=-1
+try{N=JSON.parse(localStorage[K])||[]}catch(e){}
+p.innerHTML=A.map((t,i)=>"<p onpointerdown=G("+i+",1) onpointerup=G("+i+",0) onpointerleave=G("+i+",0)></p>").join("")
+E=p.children
+G=(i,d)=>{P=d?i:-1;if(d)V[i]=Math.max(V[i],.3/A[i][0].length),W[i]=1}
+setInterval(_=>{A.map((w,i)=>{
+W[i]=i==P?1:Math.max(0,W[i]-.03)
+V[i]=i==P?Math.min(1,V[i]+.025):Math.max(0,V[i]-.005/(1+(N[i]||0)))
+if(V[i]<1)H[i]=0
+else if(!H[i]){H[i]=1;N[i]=(N[i]||0)+1;try{localStorage[K]=JSON.stringify(N)}catch(e){}}})
+S=V.reduce((a,b,i)=>a+(i==P?0:b),0);T=2-(P<0?0:V[P])
+if(S>T)V=V.map((v,i)=>i==P?v:v*T/S)
+A.map((w,i)=>{n=w[0].length;k=Math.round(V[i]*2*n)
+E[i].style.cssText="--v:"+V[i]+";--w:"+W[i]
+E[i].innerHTML="<span style=opacity:"+Math.max(.3+.7*V[i],W[i])+">"+w[0].map((u,j)=>j<k-n?w[1][j]:j<k?"<i>"+u+"</i>":"—").join(" ")+"</span>"+(i||N.some(x=>x)?"":"<u>hold to prime</u>")})},50)
+</script>
+</body>
+</html>

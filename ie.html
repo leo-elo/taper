@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="ie">
+	<meta property="og:author" content="jörg piringer">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by jörg piringer for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/ie.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/ie.html">
+	<title>ie (Taper #17)</title>
+
+<!-- “ie” Copyright (C) 2026 jörg piringer
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/ie.html
+
+"ie" generates an infinite sequence of prime numbers, converts them to
+words, and then removes all consonants from the words, leaving only the
+vowels. the result is spoken aloud and displayed on the screen.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="dendrohm.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="in_my_prime.html">&gt;&gt;</a><br>
+		<a href="ie.html">“ie”</a> by
+		<a href="about.html#piringer">jörg piringer</a>
+	</h1>
+</header>
+
+<div style="text-align:center;"><p><button id="btn" style="font-family:monospace;font-size:2em;margin:0.5em;">ie</button></p><p><button id="mute" style="font-family:monospace;font-size:1em;margin:0.5em;">mute</button></p></div><div id="l" style="font-family:monospace;font-size:2em;"></div><script>(function(){function p(n){if(n<2n)return false;if(n%2n===0n)return n===2n;for(let i=3n;i*i<=n;i+=2n){if(n%i===0n)return false;}return true;}let os=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];let ts=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];let ss=["","thousand","million","billion","trillion","quadrillion"];let muted=false;function tD(n){let s="";if(n>=100){s+=os[Math.floor(n/100)]+"hundred";n%=100;}if(n>=20){s+=ts[Math.floor(n/10)];if(n%10)s+=os[n%10];}else if(n>0){s+=os[n];}return s;}function n2w(n){let gr=[];while(n>0n){gr.push(Number(n%1000n));n/=1000n;}let p=[];for(let i=gr.length-1;i>=0;i--){if(gr[i]===0)continue;let ch=tD(gr[i]);if(ss[i])ch+=ss[i];p.push(ch);}return p.join("");}function s(t,d){if(!('speechSynthesis'in window)||!t){d();return;}let u=new SpeechSynthesisUtterance(t);u.rate=1.5;u.onend=d;u.onerror=d;speechSynthesis.speak(u);}let n=2n;function i(){while(!p(n)){n+=1n;}let v=n2w(n).replace(/[^aeiou]/g,"");let r=document.createElement('span');r.textContent=(v||'·')+" ";document.getElementById('l').prepend(r);n+=1n;if(!muted){s(v,i);}else{setTimeout(i,300);}}let btn=document.getElementById('btn');btn.addEventListener('click',()=>{btn.disabled=true;i();});let muteBtn=document.getElementById('mute');muteBtn.addEventListener('click',()=>{muted=!muted;if(muted){muteBtn.textContent="unmute";}else{muteBtn.textContent="mute";}});})();</script>
+
+</body>
+</html>

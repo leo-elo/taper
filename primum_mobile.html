@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Primum Mobile">
+	<meta property="og:author" content="Ian Goodale">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Ian Goodale for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/primum_mobile.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/primum_mobile.html">
+	<title>Primum Mobile (Taper #17)</title>
+
+<!-- “Primum Mobile” Copyright (C) 2026 Ian Goodale
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/primum_mobile.html
+
+This poem takes the idea of the prime mover (or "unmoved mover") as a
+starting point to examine the interaction of language, poetic form,
+and numerological systems. Taking the form of a
+mathematical-linguistic game, the poem's lines are aleatorically
+arranged within a system based around a series of prime numbers
+(which are also incorporated throughout the code).
+
+The poem's content is divided into five lists, with each list
+containing five phrases or words that all equal two, three, five,
+seven, or eleven syllables. The algorithm that arranges the poem
+selects one phrase from each of these five lists, then randomly
+assigns them to one of the available spaces in a grid of twenty-three
+possible places. When each space has been assigned, one iteration of
+the poem has been realized; clicking the button to rearrange the poem
+(or simply reloading the page) will yield another possible face of the
+piece, different but born of the same material.
+
+This process of creation and recreation aims to examine the dialogue
+between randomness and familiarity: even though each expression of the
+poem is unique, all of the poem's lines are intended to work together
+in any configuration, and so each fresh iteration can feel
+simultaneously new and familiar. The constraints built into the
+algorithmic construction of the poem ground it in a set numerological
+framework, maintaining enough order to keep its forms related but
+allowing freedom for the lines to assume novel arrangements. Relatedly,
+the content of the poem's lines is inspired by the dichotomy between
+conceptions of the divine as transcendent—something ethereal and
+perfect—and the physical world (with all its embodied imperfections and
+flaws) that necessarily births these ideas within human consciousness.
+Incorporating imagery related to the seasons and earthly cycles of life
+and death, the poem links these concepts to the algorithmic assemblage
+of its own creation.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="whack_an_ai.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="prime_slime.html">&gt;&gt;</a><br>
+		<a href="primum_mobile.html">“Primum Mobile”</a> by
+		<a href="about.html#goodale">Ian Goodale</a>
+	</h1>
+</header>
+<div><style>@scope{:scope{padding:30px;box-sizing:border-box;height:calc(100vh - 40px);overflow:auto;background:#efd9b0;font-family:sans-serif}#g{display:grid;grid-template-columns:repeat(8,1fr);gap:46px 23px;max-width:900px;margin:30px auto}#g div{grid-column:span 2;min-height:31px;padding:8px;border:3px solid transparent;text-align:center;overflow-wrap:anywhere;transition:opacity .8s,border-color 3s}#g div:nth-child(21){grid-column:2/span 2}@media(max-width:700px){#g{display:block}#g div{margin:23px 0}#g div:empty{display:none}}}</style><button style="display:block;margin:auto;border-radius:8px;padding:5px;background:#9ab7d4;color:#181000" onclick="nB()">Generate New Poem</button><div id="g"></div><script>A=[
+["grasping","undone","I look","I wait","a breath"],
+["moving on","softening","climbing up","hurrying","everything"],
+["timid little cloud","waving slow goodbye","eyes melting mist-borne","nervous fidgeting","thinking of past joys"],
+["raking coals over dead sky","swallowing sun-warmed soil","earthworms crawl from tongues of dirt","lips of cloudstuff kiss the moon","stars shimmer like crooked teeth","the dark night devours us"],
+["swimming through a pool of sunlight, heat holds us","the solar embrace is a fickle mother","needling the skin, summer tattoos cool earth","scraping at the roof of spring’s mouth, opened wide","the flesh of heaven falls like manna over us"]
+],
+C=()=>g.children;
+for(i=0;i<23;i++)g.append(document.createElement("div"));
+function P(){let c=[...C()],s=new Set;
+while(s.size<5)s.add(Math.random()*23|0);
+c.forEach(x=>{x.style.transition="none";x.style.borderColor=x.b=["#4783ba","#31733c"][Math.random()*2|0]});
+g.offsetWidth;
+c.forEach((x,i)=>{x.style.transition="";x.style.borderColor=s.has(i)?x.b+"33":""});
+[...s].forEach((i,j)=>c[i].textContent=A[j][Math.random()*A[j].length|0]);
+}
+function nB(){
+let c=[...C()];
+c.forEach(x=>x.style.opacity=0);
+setTimeout(()=>{
+c.forEach(x=>x.textContent="");
+P();
+c.forEach(x=>x.style.opacity=1);
+},800);
+}
+onload=P</script></div>
+</body>
+</html>

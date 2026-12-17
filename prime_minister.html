@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Prime Minister">
+	<meta property="og:author" content="Sébastien Durand">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Sébastien Durand for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/prime_minister.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/prime_minister.html">
+	<title>Prime Minister (Taper #17)</title>
+
+<!-- “Prime Minister” Copyright (C) 2026 Sébastien Durand
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/prime_minister.html
+
+Seventeen imagined haiku, one for each of France's last seventeen prime
+ministers: a hope set at a fork in that minister's term, when a prime
+choice could still have rerouted the damage.
+Hope notes for a history that did not happen.
+Each falls short of the haiku's seventeen syllables, as each hope
+fell short of history.
+Read by read, the seventeen hopes, a prime and indivisible number,
+close into the Hexagone: a figure of six sides, divisible,
+like the Republic they could not hold together.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="primordial_events.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="semantic_prime.html">&gt;&gt;</a><br>
+		<a href="prime_minister.html">“Prime Minister”</a> by
+		<a href="about.html#durand">Sébastien Durand</a>
+	</h1>
+</header>
+
+<style>u{position:fixed;padding:9px;transform:translate(-50%,-50%);color:#999;transition:1s}.o0{color:#000;font-weight:700}.y{cursor:pointer}#p{position:fixed;left:50%;top:50%;transform:translate(-50%,-45%);white-space:nowrap}#p b{font-size:3em}i{font-style:normal;cursor:pointer}</style>
+<div id=g></div><center id=p></center>
+<script>
+D=`1992Bérégovoy/repay Pelat/let the franc bend/May stays May|1994Balladur/no killer paths/Turquoise for victims/history rests|1995Juppé/unions first/rail pensions talked/no sixty-eight|2000Jospin/Corsica open/the minister stays/republic holds|2003Raffarin/heat plan now/hospitals open/elders breathe|2005de Villepin/schools not troops/banlieues that breathe/boys mourned|2011Fillon/plan then fall/dawn for free Libya/Kaddafi's gone|2013Ayrault/Serval then exit/Bamako thanks, boots home land/Sahel free|2015Valls/bury amendment/duals stay/France is one|2016Cazeneuve/end emergency/warrants return/fear loosens|2018Philippe/ban LBD/tonight, vests at gate/eyes wide open|2021Castex/no vax pass/curfew lifts/liberty stays|2023Borne/no 49.3/let Chamber speak/silent saucepans|2024Attal/don't dissolve/snap vote dies/majority holds|2024Barnier/keys kept close/sixty-two, stays the last/winter holds|2025Bayrou/unlock schools/believe children/billions wait|2025Lecornu/names last/pact first/Monday holds`.split`|`
+F=`j1q4z9xetkvpxttwnulyhy8v9m7f0b7a86`,V=[]
+g.innerHTML=D.map((e,i)=>`<u onclick=V[${i}]&&s(${i})></u>`).join``
+r=_=>{w=innerWidth/2;v=innerHeight/2+12;q=Math.min(w,v)*.84;t=(Object.keys(V).length-1)/16;D.map((e,i)=>{u=g.children[i];a=i*.3696;f=j=>(parseInt(F[i*2+j],36)-17.5)/17.5*t;u.className=V[i]?'y o'+(i-k):'';u.textContent=V[i]?e.slice(0,4):'·';u.style.left=w+q*(Math.sin(a)*(1-t)+f(0))+'px';u.style.top=v+q*(f(1)-Math.cos(a)*(1-t))+'px'})}
+s=n=>{k=(n+17)%17;V[k]=1;h=D[k].split`/`;r()
+p.innerHTML=`<b>${h[0].slice(0,4)}</b><br><small>${h.shift().slice(4)}</small><p>`+h.join`<br>`+`<p><i onclick=s(k-1)>&lt;&lt;</i> &nbsp; <i onclick=s(k+1)>&gt;&gt;</i>`}
+onresize=r
+s(0)
+</script>
+</body>
+</html>

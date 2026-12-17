@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Star-crosser">
+	<meta property="og:author" content="Hannah Jenkins">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Hannah Jenkins for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/star_crosser.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/star_crosser.html">
+	<title>Star-crosser (Taper #17)</title>
+
+<!-- “Star-crosser” Copyright (C) 2026 Hannah Jenkins
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/star_crosser.html
+
+
+
+  +   .         .          .:  *       .          .              .
+                 *       .     .     *      .                  .
+  :             .    .          +          .
+       |           .              +        .               +
+ .    -*-   . .
+       |   *       .     .     *         +         .
+    :            .                                 |
+   -*-            *                        .      -*-
+    :         .   .             .                  |      +
+           .  *                 .                    *
+ .          :              .
+  .                 .                  .:  *                  +
+
+
+
+
+'Star-crosser' is a tiny little generator that makes stars :)
+
+Each time you load the page you get a different star, along with a
+random star type classification and hue code. Below, there is also
+an omen-like name that I imagine could be the colloquial name or poetic
+personification of the star.
+
+Stars have been read for navigation and prophecy and I wanted to create
+that same feeling of meaning-making where a random star might feel like
+personal instructions, or a joke, or a meaningful presage.
+
+The stars themselves are constructed from simple characters—█ ▓ ▒ ░,
+but their flickering uneven forms can give the impression of something
+moving quickly, alive, partially sighted in real-time as they race
+across the sky. In some cases the colour and shape combo makes a star
+come across as almost fleshy or organic, like a beating heart, rather
+than something distant and astronomical.
+
+Reload the page a few times and see what mix of colour, shape,
+classification, and poetic names you can stumble upon. Sometimes they
+land with an uncanny precision like a good tarot reading... and other
+times are just a strange collision of silly words.
+
+Grim portent? Radiant augury? Mysterious warning? You decide!
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="Chrysalis.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="seventeen_remain.html">&gt;&gt;</a><br>
+		<a href="star_crosser.html">“Star-crosser”</a> by
+		<a href="about.html#jenkins">Hannah Jenkins</a>
+	</h1>
+</header>
+
+<style>body{background:#000;margin:0;overflow:hidden;height:100vh;user-select:none}*{cursor:crosshair}#s,#t{position:absolute;left:50%;transform:translateX(-50%)}#s{top:99px;font:10px monospace;white-space:pre}#t{top:80px;text-align:center;font-size:28px;color:#fff;white-space:pre-line}</style><div id=t></div><div id=s></div><div style="position:fixed;bottom:20px;width:100%;text-align:center;color:#fff">keep searching</div><script>let R=Math.random,P=Math.PI,B="█▓▒░",S=[],p=x=>(x=x.split(","))[R()*x.length|0],C=(h,l)=>`hsl(${h},100%,${l}%)`;function g(){s.innerHTML="";S=[];let A=Array.from({length:2+(R()*4|0)},()=>R()*2*P),H=R()*360,U=R()*50+10;for(let y=0;y<60;y++){for(let x=0;x<120;x++){let n=x-59.5,o=y-29.5,l=Math.hypot(n,o),r=Math.atan2(o,n),h=Math.max(...A.map(a=>Math.exp(-16*Math.acos(Math.cos(r-a))))),m=4.62+11.88*h;if(l<m){let v=1-l/m,e=document.createElement("span");e.textContent=B[v>.8?0:v>.6?1:v>.35?2:3];e.h=H+(R()-.5)*U+.4*l;e.l=30+50*v;e.style.color=C(e.h,e.l);s.append(e);S.push(e)}else s.append(" ")}s.append("\n")}t.textContent=p("peculiar,low-mass,spectral,magnetic,luminous,visiting,transitory,faint,circumpolar,seasonal")+" "+p("supergiant,giant,dwarf,hypergiant,subgiant")+" (hue "+String(H|0).padStart(3,0)+'°)\n\n"'+p("subtle,radiant,brilliant,sinister,hidden,wandering,persistent,neutral,mysterious,outrageous,inevitable,last,first,blinding,infinite,shattered,clumsy,tender,secret,foolish,patient,history’s,sneaking,scorching,eternal")+" "+p("psalm,warning,sorrow,night,love,heart,breath,wish,omen,doubt,ruin,memory,ember,consolation,regret,victory")+'"'}function f(){for(let e of S){let h=e.h,l=e.l;if(l<47.5&&R()<.25){let n=R();n<.3?e.style.opacity=.2*R():n<.6?(e.style.opacity=1,e.style.color=C(h,l+30)):(e.style.opacity=.5+.5*R(),e.style.color=C(h+20*R()-10,l))}else e.style.opacity=.85}requestAnimationFrame(f)}onclick=g;g();f()</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="azadi">
+	<meta property="og:author" content="Harshit Singh">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Harshit Singh for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/azadi.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/azadi.html">
+	<title>azadi (Taper #17)</title>
+
+<!-- “azadi” Copyright (C) 2026 Harshit Singh
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/azadi.html
+
+In May 2026, the chief justice of India described unemployed young
+people as "like cockroaches"—"parasites of society" who "attack the
+system." The insult became an identity: the Cockroach Janta Party, a
+youth movement against exam paper leaks, peak unemployment, and an
+education system that ruins the prime years of its youth. On 25 July
+2026, the nation-wide protests concluded with the resignation of India's
+education minister. The movement, however, continues, and the roaches
+live on.
+
+Every roach here represents a prime age—17, 19, 23, 29—the years
+in which a life is supposed to open. The age is not written on the
+roach; it is carried in its body, in how large it grows. The reader
+is invited to do what power does: crush them. The crushed stay
+flattened where they fell, and are counted. At the twenty-first
+crushing—the movement's count of students lost to suicide in the
+exam re-test crisis—the swarm turns: to a buzz synthesized in the
+browser, the living assemble into one word, spelled in capitals out
+of their own massed bodies: 'azadi', meaning freedom. It's a popular
+and historic slogan in India for raising voice against oppression.
+The reader may go on crushing, and the counter will go on counting,
+but every roach struck from the word is replaced—another crosses
+the screen to take the fallen one's place, and the word never comes
+apart. Freedom, here, is written by the crushed themselves, and no
+amount of crushing can unspell it.
+
+This piece builds on the code of Mark Sample's "Work (16 Hour Days, 80
+Hour Weeks)", published in Taper #16, and is indebted to it:
+
+https://taperzine.org/16/work.html
+
+A note on process: the concept, the poetics, and the editorial decisions
+in this piece are mine. I used a large language model (Claude) to add
+the Web Audio routines and remove extra characters. Every line was
+written, read, tested, and revised by me.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="preliminary.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="bumebecome.html">&gt;&gt;</a><br>
+		<a href="azadi.html">“azadi”</a> by
+		<a href="about.html#singh">Harshit Singh</a>
+	</h1>
+</header>
+<style>canvas{position:fixed;inset:0;cursor:crosshair}</style><canvas id=v></canvas><script>const x=v.getContext("2d"),M=Math,r9=M.random,P=[17,19,23,29],k=document.createElement("canvas"),K=k.getContext("2d");let W,H,R=[],S=[],Q=[],T=g=q=0,au,G,o,r,i;const rs=()=>{W=v.width=k.width=innerWidth;H=v.height=k.height=innerHeight;K.font="italic 900 "+W/5.3+"px serif";K.letterSpacing=W/60+"px";K.textAlign="center";K.fillText("AZADI",W/2,H/2+W/15);let E=K.getImageData(0,0,W,H).data;Q=[];for(i=0;i<W;i+=W/90)for(let j=0;j<H;j+=W/90)if(E[(~~j*W+~~i)*4+3])Q.push(i,j);x.textAlign="center";x.textBaseline="middle"};rs();onresize=rs;const A=(X,Y)=>R.push({n:P[r9()*4|0],x:X??r9()*W,y:Y??(T%2?-9:H+9),a:r9()*7});for(i=7;i--;)A(r9()*W,r9()*H);onpointerdown=e=>{if(!au){au=new AudioContext;o=au.createOscillator();G=au.createGain();o.type="sawtooth";o.connect(G);G.connect(au.destination);G.gain.value=0;o.start()}g=1;i=R.findIndex(r=>M.hypot(r.x-e.clientX,r.y-e.clientY)<22);if(i<0)return;r=R[i];R.splice(i,1);S.push(r);q++;G.gain.value=.4;A();A();if(r.t>-1)R.at(-1).t=r.t;if(q>20)for(i=Q.length/2;i--;)R[i]||A(),R[i].t=i};const L=()=>{T++;if(R.length<460&&r9()<q/80)A();if(au){o.frequency.value=50+R.length/5+r9()*30;G.gain.value=R.length/3e3}x.fillStyle="#ded7c6";x.fillRect(0,0,W,H);for(let s of S){x.save();x.translate(s.x,s.y);x.rotate(s.a);x.scale(1,.3);x.globalAlpha=.4;x.font="26px serif";x.fillText("🪳",0,0);x.restore()}for(r of R){let s=M.min(16+r.n,W/14),sp=2;if(r.t>-1){s=W/50;let dx=Q[2*r.t]-r.x,dy=Q[2*r.t+1]-r.y;if(dx*dx+dy*dy>16){r.a=M.atan2(dy,dx)+r9()/2-.25;sp=4}else{r.a+=r9()-.5;sp=.3}}else r.a+=r9()*.4-.2;r.x=(r.x+M.cos(r.a)*sp+W)%W;r.y=(r.y+M.sin(r.a)*sp+H)%H;x.save();x.translate(r.x,r.y);x.rotate(r.a+1.6+M.sin(T+r.n)*.2);x.font=s+"px serif";x.fillText("🪳",0,0);x.restore()}x.fillStyle="#241309";if(q)x.font="12px serif",x.fillText(q+" crushed",W-60,H-20);if(!g)x.font="15px serif",x.fillText("crush them.",W/2,H-40);requestAnimationFrame(L)};L()</script>
+</body>
+</html>

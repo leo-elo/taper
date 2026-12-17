@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Primordial Events">
+	<meta property="og:author" content="Angela Chang">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Angela Chang for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/primordial_events.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/primordial_events.html">
+	<title>Primordial Events (Taper #17)</title>
+
+<!-- “Primordial Events” Copyright (C) 2026 Angela Chang
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/primordial_events.html
+
+Primordial Events plays with the layered meanings of prime: from
+primordial soup and sourdough starter to the "prime moments" that leaven
+a life. A wandering line grows across a dough-warm canvas like a living
+culture, looping, knotting, and doubling back on itself. As it
+lengthens, it emits a sequence of prime numbers paired with sensory
+phrases and emojis—each marking a bright, essential ingredient in an
+ongoing life.
+
+Like Kurt Vonnegut's Tralfamadorian "great millipede" in
+Slaughterhouse-Five, which views a human lifespan all at once as a
+continuous, multi-segmented physical shape rather than a straight line,
+the SVG path draws a single looping trajectory across the screen. Along
+this curve, small celebratory moments accumulate into a living
+broth—echoing Ross MacDonald's Another Perfect Day, where a good life is
+built from a string of joyful, everyday triumphs before reality gently
+intrudes.
+
+Rather than treating a "prime life" as a single peak, Primordial Events
+suggests it is an accumulation of happy primes: tiny, warm moments (2
+🍞toasty loaves, 3 🍲hearty broths, 5 🍰golden candles) that ferment into
+something larger. By letting the line meander and return, the piece
+gestures toward the cyclical, nonlinear way joy actually arrives—not
+only as mathematical isolates, but as the fundamental elements of a life
+continually beginning again.
+
+A nod to lineform Lineage in Taper:
+Angela Chang, "Winding tale of Tens"
+Andy Wallace, "Progress is Made"
+https://taper.badquar.to/12/progress_is_made.html
+Ardalan SadeghiKivi, "Oleum Rivulet"
+https://taper.badquar.to/7/oleum_rivulet.html
+Milton Läufer, "The Emerging Gardens of Babel"
+https://taper.badquar.to/7/emerging_gardens.html
+Anastasia Salter, "(un)done" https://taper.badquar.to/16/undone.html
+
+Code notes:
+*4 in x+= and y+= lines = step size (speed in px/frame)
+ a = current heading angle (direction in radians)
+ g = pull strength back toward center (C, D)
+ .35 inside a+= = random angular wiggle
+ L%4==0 (the text emission cadence)
+ P.length<4000 (total path length)
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="17_sisters.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="prime_minister.html">&gt;&gt;</a><br>
+		<a href="primordial_events.html">“Primordial Events”</a> by
+		<a href="about.html#chang">Angela Chang</a>
+	</h1>
+</header>
+<svg id=s viewBox="0 0 1 1" style="width:100%;height:100%;display:block;cursor:pointer;background:linen"></svg>
+<script>
+M=Math;let P,d,W,x,y,a,n,c,F,C,D,U,Y
+r=_=>{U=s.viewBox.baseVal.width=innerWidth;Y=s.viewBox.baseVal.height=innerHeight-nav.offsetHeight;C=U/2;D=Y/2};r();onresize=r
+s.innerHTML=`<path id=p fill=none stroke=wheat stroke-width=4 stroke-linecap=round stroke-linejoin=round stroke-dasharray="3 9"/><text style="font:bold 40px serif;fill:sienna;letter-spacing:1px"><textPath id=t href=#p startOffset=1%></textPath></text><circle id=o r=6 fill=peru stroke=#FFF stroke-width=2/>`
+E=[..."🍞🍭🍰🌻🍪🎶🍬🎉🍦🥖🍲🍫🌙⭐😀🍿🍩🏡💤💭✨🧡"]
+G="warm0soft0shiny0wild0toasty0tiny0golden0quiet0salty0fresh0kind0savory0tender0vivid0tasty0hearty".split(0)
+V="loaves0lollies0candles0petals0nibbles0notes0hunts0ribbons0cones0crumbs0broths0squares0tides0nights0smiles0reels0rings0returns0rests0connections0glows0pulses".split(0)
+i=n=>{for(j=2;j*j<=n;j++)if(n%j==0)return 0;return 1}
+N=()=>{while(!i(n))n++;return n++}
+z=A=>A[M.random()*A.length|0]
+h=()=>[...(N()+" "+(c<E.length?E[c]+z(G)+" "+V[c++]:z(E)+z(G)+" "+z(V))+" · ")]
+l=(q,k)=>{o1=q[k?k-1:k];m=q[k];r1=q[k+1];u=q[k+2<q.length?k+2:k+1];return`C${m.x+(r1.x-o1.x)/6} ${m.y+(r1.y-o1.y)/6},${r1.x-(u.x-m.x)/6} ${r1.y-(u.y-m.y)/6},${r1.x} ${r1.y}`}
+A=(e,k,v)=>e.setAttribute(k,v)
+R=()=>{cancelAnimationFrame(F);P=[];d="";W=[];t.textContent="";A(p,"d","");A(t,"startOffset","1%");x=C*.36;y=D;a=.5;n=2;c=0}
+T=()=>{if(P.length<4000){
+e=M.max(0,(60-M.min(x,U-x))/120,(90-M.min(y,Y-y))/120)
+f=M.atan2(D-y,C-x);g=.004+e*.15
+b=f-a;while(b>M.PI)b-=6.28;while(b<-M.PI)b+=6.28
+a+=b*g+(M.random()-.5)*.35
+x=M.max(24,M.min(U-24,x+M.cos(a)*4))
+y=M.max(52,M.min(Y-20,y+M.sin(a)*4))
+L=P.push({x,y});A(o,"cx",x);A(o,"cy",y)
+if(L==1)d=`M${x} ${y}`;else if(L>2)d+=l(P,L-3)
+if(L%4==0){A(p,"d",d+l(P,L-2));if(!W.length)W=h();t.textContent+=W.shift()}
+}else A(t,"startOffset",1+M.sin(Date.now()*.003)*.45+"%")
+F=requestAnimationFrame(T)}
+s.onclick=_=>T(R());R();T()
+</script>
+</body>
+</html>

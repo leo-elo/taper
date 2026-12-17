@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Shockwaves">
+	<meta property="og:author" content="Hamid Yuksel">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Hamid Yuksel for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/shockwaves.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/shockwaves.html">
+	<title>“Shockwaves” (Taper #17)</title>
+
+<!-- “Shockwaves” Copyright (C) 2026 Hamid Yuksel
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/shockwaves.html
+
+To begin the devastation, we use primers. Its ignition starts the chain
+reaction.
+
+Those bombs have evolved to become missiles. Guided carefully in
+patterns.
+
+They spread their destruction with mathematical precision. See the
+uniform smoke trails.
+
+Is the damage you cause worth trying to read the skewed messages? How
+many will it take?
+
+Watch your tally grow. Until it's all you see.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="primer_for_a_song.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="sieve.html">&gt;&gt;</a><br>
+		<a href="shockwaves.html">“Shockwaves”</a> by
+		<a href="about.html#yuksel">Hamid Yuksel</a>
+	</h1>
+</header>
+
+<style>body{background:#000;user-select:none}#t{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:#000;font:bold 32px/1.3 sans-serif;pointer-events:none;z-index:2;overflow-wrap:anywhere}.c{position:fixed;width:75px;height:75px;background:#ddd;animation:f 3s both}@keyframes f{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:none}to{opacity:0}}#marks{position:fixed;top:55px;right:15px;z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}#marks div{width:15px;height:50px;background:red;border-radius:0 0 6px 6px}</style><div id="t">Charged late of a provocative origin. It rests, ready for detonation. Obliteration. The timer seems so eager. Unknown targets below, unknowing of the crimes. It will suddenly vanish them, as was so clearly instructed. Sequence inputs buttons of plastic decay that radiate explosive pain. There will be force in every direction. A wicked onslaught of heat to fire immersion. Inhumane destruction. Altitudes of reach from the dirty iron. There will be no ashes to despair. No awe, no swollen pride. Sullen agony of complete irrepair. </div><div id="marks"></div><script>ce=()=>document.createElement("div");pop=(a,b,t)=>{var m=ce();m.className="c";m.style.left=a+"px";m.style.top=b+"px";m.style.animationDelay=t+"ms";document.body.appendChild(m);setTimeout(()=>m.remove(),3000+t)};var down=false,lx=0,ly=0;bomb=(e)=>{lx=e.clientX;ly=e.clientY;var x=e.clientX-50,y=e.clientY-50;pop(x,y,0);marks.appendChild(ce());for (var k=1;k < 5;k++) [[k,k],[k,-k],[-k,k],[-k,-k],].forEach((d)=>pop(x+d[0] * 75,y+d[1] * 75,300+k * 160))};onmousedown=(e)=>{down=true;bomb(e)};onmouseup=()=>down=false;onmousemove=(e)=>{if (!down || Math.hypot(e.clientX - lx,e.clientY - ly) < 50) return;bomb(e)};t.innerHTML=t.textContent .split(" ") .map((w)=>'<b style="display:inline-block;transform:skew('+(Math.random() * 54 - -12)+'deg)">'+w+"</b>") .join(" ");</script>
+
+</body>
+</html>

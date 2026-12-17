@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Dendrohm">
+	<meta property="og:author" content="Jason Nelson">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Jason Nelson for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/dendrohm.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/dendrohm.html">
+	<title>Dendrohm (Taper #17)</title>
+
+<!-- “Dendrohm” Copyright (C) 2026 Jason Nelson
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/dendrohm.html
+
+Dendrohm (denril + ohm) by Jason Nelson grows circuit-trees through
+clicking prime numbers. Each new prime tree and branches combine words,
+shapes, lines, and sound. Even the words themselves are derived from
+prime. Clicking to prime continues the work to the next prime, turning
+arithmetic into an accumulating playland of language, circuit trees, and
+good ole clicking. The work will continue forever, or for as long as
+your fingers can click or your computer can process.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="ramz.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="ie.html">&gt;&gt;</a><br>
+		<a href="dendrohm.html">“Dendrohm”</a> by
+		<a href="about.html#nelson">Jason Nelson</a>
+	</h1>
+</header>
+
+<svg id=s viewBox="0 0 800 500"><g stroke=#111></g><text x=8 y=18></text><text x=792 y=18 text-anchor=end></text><text x=400 y=260 text-anchor=middle font-size=55></text><style>svg{width:100%;height:calc(100vh - 45px);background:#eee}path{fill:none;stroke-dasharray:999;animation:k .6s}@keyframes k{0%{stroke-dashoffset:999}}text{font:700 15px monospace;stroke:#eee;stroke-width:5;paint-order:stroke}</style></svg><script>[G,a,b,m]=s.children;W='root bone seed wire moss bark nerve iron leaf thorn skin shell ash'.split` `,Q='ra um vek tor na ul pri sha'.split` `,C=['#b23','#176'],R=Math.random,z=x=>x[R()*x.length|0],F=x=>x[(p+R()*4|0)%x.length],T='Dendrohm / Jason Nelson ',A=c=L=0,U={},p=1,I='insertAdjacentHTML',J='textContent';w=_=>{do v=R()<.6?F(W)+(R()<.8?'-'+F(W):''):F(Q)+F(Q)+F(Q)+F(Q);while(U[v]);return U[v]=1,v};N=_=>{for(x=2,p++;x*x<=p;)p%x?x++:(p++,x=2);c=L=0;U={};O=1+R()*(p-1)|0;G.innerHTML='<path stroke-width=7 d="M400 450V350"/>';a[J]=T+'CLICK 0/'+p;m[J]='';b[J]=W[p%13]+' '+(p<3?'1+1':(p-1)/2+'*2+1')+'='+p};q=_=>{g=p**.5+1|0;j=c*O%p;x=80+j%g*640/(g-R());y=80+(j/g|0)*330/(p/g+R());r=5+R()*7;f=R()<.4?z(C):'#eee';n=R()*4|0;H=n<2?'<circle cx='+x+' cy='+y+' r='+r+' fill='+f+' />':n<3?'<rect x='+(x-r)+' y='+(y-r)+' width='+(r*2)+' height='+(r*2)+' fill='+f+' />':'<polygon points="'+x+','+(y-r)+' '+(x+r)+','+(y+r)+' '+(x-r)+','+(y+r)+'" fill='+f+' />';D=c&1?'M400 440V'+(y+R()*40)+'H'+x+'V'+y:'M400 440Q'+(200+R()*400)+' '+(380-y/4)+' '+x+' '+y;G[I]('afterbegin','<path stroke-width='+(2+R()*5)+' d="'+D+'"/>');G[I]('beforeend',H+'<text fill='+z(C)+' x='+x+' y='+(y-r-6)+' text-anchor=middle>'+w()+'</text>')};d=_=>{A||=new AudioContext;o=A.createOscillator();g=A.createGain();o.connect(g).connect(A.destination);f=180+R()*300;e=R()<.5?-60:60;t=A.currentTime;o.frequency.setValueCurveAtTime([f,f+e,f+2*e],t,.3);g.gain.setValueCurveAtTime([0,.03,0],t,.3);o.start();o.stop(t+.3)};s.onclick=_=>L?N():(c++,q(),d(),a[J]=T+'CLICK '+c+'/'+p,c==p&&(L=1,a[J]=T+'NEXT',m[J]=F(W)+' PRIME '+p+' COMPLETE'));N()</script>
+
+</body>
+</html>

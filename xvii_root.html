@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="xvii.root">
+	<meta property="og:author" content="Chris Joseph">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Chris Joseph for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/xvii_root.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/xvii_root.html">
+	<title>xvii.root (Taper #17)</title>
+
+<!-- “xvii.root” Copyright (C) 2026 Chris Joseph
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/xvii_root.html
+
+xvii.root is a generative interactive poem built upon the structure of a
+5-7-5 syllable haiku. It takes its name and thematic inspiration from
+the seventeenth Tarot card, The Star, and the mathematical purity of
+prime roots. The curated text arrays merge computational vocabulary with
+cosmic and mystical imagery to explore the idea of code as an elemental,
+modern magic.
+
+Visually and functionally, the piece is governed by the prime number 17.
+You can interact by either clicking anywhere on the screen, tapping on a
+touch device, or pressing the Right Arrow key to trigger the generation
+of a new stanza. With every progression, a counter loops through 17
+distinct visual states, driving a dynamic transition in background hue,
+saturation, and luminance.
+
+A progress bar at the bottom tracks your position within the 17-step
+cycle. Once the 17th step is reached, the cycle resets, allowing you to
+endlessly generate new combinations.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="seventeen_remain.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="kitsune_tsuki.html">&gt;&gt;</a><br>
+		<a href="xvii_root.html">“xvii.root”</a> by
+		<a href="about.html#joseph">Chris Joseph</a>
+	</h1>
+</header>
+
+<style>#m{height:100vh;display:grid;place-content:center;text-align:center;cursor:pointer;user-select:none;transition:background .3s;font:900 clamp(1.2rem,4.5vw,4rem)/1.2 monospace;white-space:nowrap;color:#fff}p{position:fixed;bottom:1.5rem;left:0;right:0;font-size:.9rem;letter-spacing:.2em;opacity:.8;pointer-events:none}</style><main id=m><div id=t></div><p id=p></p></main><script>S=[["pri-mal spark","se-ven-teen stars","first light breaks","pure roots deep","dark Q speaks","star XVII","raw prime glyph","first breath meets","prime pulse loops","cold void turns","pure prime code wakes","pure light glows","prime grid a-wakes"],["a-woke","in dark","the void","in earth","true words","a-bove","in space","the night","a-gain","to life"]],M=[["o-ri-gins a-lign in space","num-bers burn in-side the dark","se-ven-teen steps to the source","star-light falls up-on the ground","pri-me path leads straight to zero","pro-to-col of star and sky","se-ven-teen clear waves col-lide","q yields to the pri-mal root","first code speaks in-to the void","num-ber se-ven-teen re-mains","al-go-rithm finds its origin","ra-di-cal root seeks the light","tar-ot star il-lu-mi-nates","pri-mordial seeds bloom in code","syll-a-bles count out the truth","the star il-lu-mi-nates all"]],E=[["all things start as one","the star shines so bright","clean math binds us all","past yields to the now","first light re-turns home","q holds pri-mal truth","star se-ven-teen waits","ze-ro turns to one","pure roots speak to us","con-stant truth re-mains","light fills the void"]],k=0,R=a=>a[Math.floor(Math.random()*a.length)],C=s=>s.replace(/-/g,""),G=()=>{t.innerHTML=`${C(R(S[0]))} ${C(R(S[1]))}<br>${C(R(M[0]))}<br>${C(R(E[0]))}`;s=k%17+1;p.innerText="XVII.ROOT // "+"•".repeat(s)+"○".repeat(17-s);sat=(s-1)*6.25;lum=5+(s-1)*5.9375;m.style.cssText=`background:hsl(210,${sat}%,${lum}%);text-shadow:0 0 ${s}px #0006`;k++};onclick=ontouchstart=G;onkeydown=e=>e.key=='ArrowRight'&&G();G()</script>
+
+</body>
+</html>

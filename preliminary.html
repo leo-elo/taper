@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta property="og:title" content="Preliminary Findings on Indivisible Verse">
+    <meta property="og:author" content="Agustin Rosa">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="A poem by Agustin Rosa for Taper #17">
+    <meta property="og:image" content="https://taperzine.org/17/images/preliminary.jpg">
+    <meta property="og:url" content="https://taperzine.org/17/preliminary.html">
+    <title>Preliminary Findings on Indivisible Verse</title>
+
+    <!-- “Preliminary Findings on Indivisible Verse” Copyright (C) 2026 Agustin Rosa
+
+This is an apparatus constructed to write a hitherto undiscovered poetic
+form now known as Indivisible Verse. The form has a small number of
+fixed rules. A poem consists of a prime number of unique phrases. Each
+phrase may be repeated as often as the writer wishes, but the
+repetitions must accumulate in prime chunks of lines. The writer selects
+a phrase, then selects the number of times it is to repeat, and the
+resulting block of lines is appended to the poem. The poem is built one
+block at a time, in the order the blocks are chosen. The tool exists to
+enforce the form. What is the effect of the constraint on the writer and
+the reader? A fixed and arbitrary count converts a small set of phrases
+into ambient text, and repetition at that scale changes what a phrase
+means each time it returns. Long sessions with this tool allow for deep
+exploration of the interplay between repetition, meaning, and perception
+that sends the user's mind into strange hypnotic mental states that
+mutate the ordinary sense of time and self. This is a tool to write that
+hitherto undiscovered poetic form.
+
+-->
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: sans-serif
+        }
+
+        a {
+            color: #eee;
+            text-decoration: none
+        }
+
+        header {
+            margin: 0;
+            padding: 0;
+            background-color: #444;
+            color: #bbb;
+            position: relative;
+            z-index: 1000
+        }
+
+        header>h1 {
+            margin: 0;
+            font-size: 12px;
+            border-bottom: 1px #999 solid;
+            padding: 5px 10px;
+            line-height: 17px
+        }
+
+        .info {
+            text-transform: uppercase;
+            margin: .5rem;
+            font-size: 14px
+        }
+
+        .box {
+            padding: .5rem;
+            border-bottom: 3px solid #000
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #000
+        }
+
+        button {
+            padding: 8px 16px;
+            border: 2px solid #000;
+            background: #fff;
+            font-size: 14px
+        }
+
+        #btns {
+            display: none;
+            align-items: center
+        }
+
+        #poem {
+            padding: 40px;
+            font-size: 24px;
+            text-align: center;
+            overflow-y: auto;
+            height: calc(100vh - 250px)
+        }
+    </style>
+</head>
+
+<body>
+    <header id="nav">
+        <h1>
+            <a href="american_scores.html">&lt;&lt;</a> &nbsp;
+            <a href="index.html">Taper #17 :
+                Prime</a> : Fall 2026 &nbsp;
+            <a href="azadi.html">&gt;&gt;</a><br>
+            <a href="preliminary.html">“Preliminary Findings on Indivisible Verse”</a> by
+            <a href="about.html#rosa">Agustin Rosa</a>
+        </h1>
+    </header>
+
+<style>@scope{#w{position:fixed;inset:0;background:#000;color:#eee;font:15px Helvetica;display:flex;flex-direction:column}#p{flex:1;overflow:auto;padding:5px 22px}#p div{font:700 6vh Helvetica;text-transform:uppercase}#p div:last-child,.on{color:#f30}#t,#c{border-bottom:solid 1px;padding:12px 24px}#t{font:700 13px Helvetica;border-color:#333}#c{display:flex;justify-content:space-between;align-items:center;gap:24px}#n{white-space:nowrap}b{color:#888;font:13px Helvetica;margin-left:2em}#n b{letter-spacing:.2em}#q *,#i{border:solid 1px;padding:4px 8px;outline:0;margin:3px 6px 3px 0}#q *{display:inline-block}#i{background:0;color:#eee;font:inherit}:disabled{opacity:.3}button{background:#333;color:#eee;border:0;padding:7px 14px;cursor:pointer;margin-left:7px}#A{background:#f30}}</style>
+<div id=w><div id=t>APPARATUS FOR INDIVISIBLE VERSE<b>ambient poem woven from prime number of prime phrases</b></div><div id=c><div><span id=q></span><input id=i placeholder="type a phrase ↵"></div><div id=n><b>REPEAT ×</b></div></div><div id=p></div></div>
+<script>P=['to add words','again and again','the tool is the form'],s=0,Q=[],r=11,c=0;w.style.top=nav.offsetHeight+'px'
+n.innerHTML+=[11,17,23].map(v=>`<button onclick=R(r=${v})>${v}</button>`).join``+'<button id=A>'
+A.onclick=_=>Q.push([P[s],r,['left','center','right'][new Date%3]])
+q.onkeypress=v=>v.which!=13
+function R(){q.innerHTML=P.map((t,k)=>`<span contenteditable class=${k==s&&'on'}>${t}</span> `).join``;[...q.children].map((e,k)=>{e.onfocus=_=>{s=k;for(x of q.children)x.className=x==e&&'on'};e.oninput=_=>P[k]=e.textContent});i.hidden=P.length>6;for(b of n.children)b.style.background=b.innerText==r?'#f30':'';A.innerText=(A.disabled=P.length%2<1|P.length<3)?'3, 5 OR 7 PHRASES':'ADD'}
+i.onchange=_=>(v=i.value.trim())&&!P.includes(v)&&!P[6]&&R(s=P.push(v)-1,i.value='')
+R();setInterval(_=>{c<1&&Q[0]&&([T,c,g]=Q.shift());c-->0&&((d=document.createElement('div')).align=g,d.append(T),p.append(d),p.scrollTop=1e9)},400)</script>
+</body>
+</html>

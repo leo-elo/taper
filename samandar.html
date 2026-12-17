@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Samandar Ka Sitaara">
+	<meta property="og:author" content="Nabeera Hussain">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Nabeera Hussain for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/samandar.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/samandar.html">
+	<title>Samandar Ka Sitaara (Taper #17)</title>
+
+	<!-- “Samandar Ka Sitaara” Copyright (C) 2026 Nabeera Hussain
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/samandar-ka-sitaara.html
+
+As a teenager I would scribble nonsense poems in Urdu, which despite
+being my native language, I had relatively weak command over compared
+to English. I thought I was Ghalib reincarnate!
+
+This work titled "سمندر کا ستارا" (Star of the Ocean) is an ode to those
+poems and visualises the mental process of creation from primary
+building blocks. It is my attempt at simplifying Urdu poetry by
+associating each of the 3 primary colors with 3 different Urdu words;
+
+Blue: "سمندر" (ocean),"ٓآسمان" (sky), "پانی" (water)
+Yellow: "ستارا" (star)، "شہد " (honey)، "سورج" (sun)
+Red: "دل" (heart), "پیار" (love), "گلاب" (rose)
+
+By mixing the colors together you create a 3 word verse and the verses
+combine to form a نظم (poem). The poem can go on as long as you want.
+
+-->
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+	<header id="nav">
+		<h1>
+			<a href="seventeen_spellings.html">&lt;&lt;</a> &nbsp; 
+			<a href="index.html">Taper #17 :
+			Prime</a> : Fall 2026 &nbsp; 
+			<a href="Chrysalis.html">&gt;&gt;</a><br>
+			<a href="samandar.html">“Samandar Ka Sitaara”</a> by
+			<a href="about.html#hussain">Nabeera Hussain</a>
+		</h1>
+	</header>
+
+<style>
+.container {
+height: 100vh;
+overflow: scroll;
+}
+.header {
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+}
+.title {
+font-size: 4pc;
+padding: 2pc;
+text-align: end;
+}
+.box-container {
+display: flex;
+column-gap: 1pc;
+padding: 2pc;
+}
+.box {
+cursor: pointer;
+width: 60px;
+height: 60px;
+border: 1px solid black;
+touch-action: manipulation;
+}
+#poem {
+display: flex;
+justify-content: center;
+text-align: center;
+font-size: 50px;
+margin-bottom: 2pc;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+.box-container {
+flex-direction: column;
+row-gap: 1pc;
+}
+}
+</style>
+<script>
+var blue = ["سمندر", "ٓآسمان", "پانی"]
+var yellow = ["سورج", "شہد", "ستارا"]
+var red = ["دل", "پیار", "گلاب"]
+var harfejar = ["مین", "پر", "کا", "سے"]
+function getRandom(arr) {
+return arr[Math.floor(Math.random() * arr.length)]
+}
+function handleClick(e) {
+let poem = document.getElementById("poem");
+let poemLength = poem.childNodes.length;
+let word = getRandom(window[e.target.id])
+if (poemLength === 1 || (poemLength % 3 === 0 && poemLength > 0)) {
+if (poemLength % 3 === 0 && poemLength > 0) {
+const lineBreak = document.createElement("br");
+poem.append(lineBreak)
+}
+if (word === "ستارا") {
+word = "ستارے"
+}
+word += " " + getRandom(harfejar)
+}
+poem.append(word + " ")
+}
+</script>
+<div class="container">
+<div class="header">
+<div class="box-container">
+<div class="box" id="red" style="background-color: rgb(165, 14, 14);" onclick="handleClick(event)">
+</div>
+<div class="box" id="yellow" style="background-color:  rgb(244, 199, 20);" onclick="handleClick(event)">
+</div>
+<div class="box" id="blue" style="background-color: rgb(11, 34, 203);" onclick="handleClick(event)">
+</div>
+</div>
+<div class="title">سمندر کا ستارا</div>
+</div>
+<div id="poem">
+</div>
+</div>
+
+</body>
+
+</html>

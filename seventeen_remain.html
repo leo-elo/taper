@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Seventeen Remain">
+	<meta property="og:author" content="Chris Joseph">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Chris Joseph for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/seventeen_remain.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/seventeen_remain.html">
+	<title>Seventeen Remain (Taper #17)</title>
+
+<!-- “Seventeen Remain” Copyright (C) 2026 Chris Joseph
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/seventeen_remain.html
+
+A field of possible words empties until seventeen remain. What is
+taken differs with every reading, so the page erases a different
+poem into being each time it is read again.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="star_crosser.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="xvii_root.html">&gt;&gt;</a><br>
+		<a href="seventeen_remain.html">“Seventeen Remain”</a> by
+		<a href="about.html#joseph">Chris Joseph</a>
+	</h1>
+</header>
+
+<style>#b,.g{opacity:0}body,html{margin:0;height:100%}body{background:#001;color:#eed;font:1.1rem/1.9 Georgia;overflow:hidden}#f{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(50rem,90vw);text-align:center}#b{background:#001;color:#eed;font:1.1rem/1.5 Georgia;position:fixed;bottom:1em;left:50%;transform:translateX(-50%);border:1px solid #333;padding:.5em 1em;cursor:pointer}.a{transition:1s}#b.o{opacity:1}#b:hover{background:#fff;color:#000}@media(max-width:760px){body{font-size:4vw}}</style><div id="f"></div><button id="b">read again</button><script>S=[["when","where","after","before","once"],["the","a","this"],["first","last","primal","quiet","broken"],["light","number","word","hour","seed","name"],["divides","refuses","remembers","begins","dissolves"],["into","against","beneath","beyond"],["nothing","itself","silence","darkness","number"],["it","one","stillness"],["stands","waits","turns","remains","holds","wanes"],["alone","unbroken","apart","whole","undivided"],["and","while","yet","so"],["every","each","the","some","one"],["smaller","later","lesser","softer"],["thing","voice","hour","light","ember"],["falls","fades","yields","gives","breaks"],["into","toward","past","beyond"],["itself","number","darkness","silence","nothing"]],P=[6,9],f=document.getElementById("f"),b=document.getElementById("b"),R=a=>a[Math.random()*a.length|0];function B(){b.classList.remove("o");let h="",u={};P.forEach(i=>{if(Math.random()<.5)u[i]=R([",",";"])});S.forEach((p,i)=>{let k=Math.random()*p.length|0;h+=p.map((w,j)=>`<span class="a${j==k?" k":""}">${w}</span>`).join(" ");if(u[i])h+=`<span class=k>${u[i]}</span>`;h+=(i==S.length-1?"<span class=k>.</span>":" ")});f.innerHTML=h;let d=[...f.querySelectorAll(".a:not(.k)")];for(let i=d.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}let n=0,t=()=>{if(n<d.length){d[n++].classList.add("g");setTimeout(t,140)}else setTimeout(()=>{d.forEach(e=>e.classList.add("s"));b.classList.add("o")},1100)};setTimeout(t,900)}b.onclick=B;B();</script>
+
+</body>
+</html>

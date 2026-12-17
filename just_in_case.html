@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Just in Case">
+	<meta property="og:author" content="Chen Hsieh">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Chen Hsieh for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/just_in_case.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/just_in_case.html">
+	<title>Just in Case (Taper #17)</title>
+
+<!-- “Just in Case” Copyright (C) 2026 Chen Hsieh
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/just_in_case.html
+
+The language of decluttering is the hardest thing to throw away. If it
+does not serve you. Toxic mindset. I have kept that vocabulary longer
+than the objects it was meant to help me release, and I reach for it
+most when I am not letting go of anything.
+
+Every line here can be discarded, and none can be taken back. What is
+left keeps offering to divide itself into something manageable, until
+the count refuses, and the offer becomes the only thing left to say.
+
+I wrote this at a retreat last year and left it in my notes app for a
+long time, with everything else I am keeping just in case. Finding it
+again is not the same as finishing it.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="prime_slime.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="primer.html">&gt;&gt;</a><br>
+		<a href="just_in_case.html">“Just in Case”</a> by
+		<a href="about.html#hsieh">Chen Hsieh</a>
+	</h1>
+</header>
+
+<div id=a><div id=p></div><div id=j></div><div id=s></div></div><script>
+document.write("<style>body{overflow:auto;}#a{background:#f6f6f4;font:1.15em/1.9 Georgia,serif;padding:12vw;}p{margin:0;cursor:pointer;transition:.2s}p:hover{opacity:.6}#j{display:grid;grid-template-columns:repeat(auto-fill,minmax(6em,1fr));gap:.5em;margin-top:2em;border-top:1px solid #111;padding-top:1.1em;font:.88em/1.35 ui-monospace,monospace;color:#6e6e68}#j span{border:1px solid #d4d4ce;background:#fff;padding:.4em .6em;overflow-wrap:anywhere}#s{font:.8em/1.7 ui-monospace,monospace;color:#9a9a95;margin-top:1.2em;letter-spacing:.02em}</style>")
+L="If it does not serve you,|holding|just|in|case.|Holding|toxic|mindset.|Holding|weighs,|Holding|someday.|if|it|does|not|serve you.".split("|")
+T="if i do @ now that's only # more times||~ sittings. i can do ~ sittings||only @ a day for ~ days. that's nothing|@ a day. anyone can do @ a day|starting monday. @ a day for ~ days||~ boxes. i'll start with one box".split("|")
+S="i like it when it's like this|i think about this more than i do it|it already looks done".split("|")
+K="taper17.justincase"
+D=[]
+try{D=[...new Set(JSON.parse(localStorage[K]))].filter(i=>L[i])}catch(e){}
+if(D[16]+1)D=[]
+F=c=>{for(v=4;v>1;v--)if(c%v<1&&v<c)return v;return 0}
+V=k=>{d=F(k);return k<2?"i could do that now":d*d==k?S[d-2]:d?T[k%10].replace(/~/g,k/d).replace(/#/g,k/d-1).replace(/@/g,d):"one at a time. "+k+" times. when i have more time"}
+G=i=>{D.push(i);try{localStorage[K]=JSON.stringify(D)}catch(e){}R()}
+X=(e,i)=>{e.onclick=0;e.style.cssText="opacity:.15;text-decoration:line-through";setTimeout(_=>G(i),220)}
+R=_=>{c=D.length
+p.innerHTML=c==L.length?"<p style=text-decoration:line-through>nothing left that does not serve you.</p>":L.map((s,i)=>D.includes(i)?"":"<p onclick=X(this,"+i+")>"+s+"</p>").join("")
+s.innerHTML=[...Array(c)].map((_,k)=>(k+1)+". "+V(k+1)).join("<br>")
+j.style.gridTemplateColumns=(v=F(c))?"repeat("+v+",minmax(0,1fr))":""
+j.innerHTML=D.map(i=>"<span>"+L[i]+"</span>").join("")}
+R()</script>
+</body>
+</html>

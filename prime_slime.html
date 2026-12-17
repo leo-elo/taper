@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Prime Slime">
+	<meta property="og:author" content="Evan Hahn">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Evan Hahn for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/prime_slime.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/prime_slime.html">
+	<title>Prime Slime (Taper #17)</title>
+
+<!-- “Prime Slime” Copyright (C) 2026 Evan Hahn
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/prime_slime.html
+
+Programmers (like me) have this idea that things are discrete and
+quantifiable. But reality is a lot squishier than that.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="primum_mobile.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="just_in_case.html">&gt;&gt;</a><br>
+		<a href="prime_slime.html">“Prime Slime”</a> by
+		<a href="about.html#hahn">Evan Hahn</a>
+	</h1>
+</header>
+
+<script>{const s=48,f=8,j=.9,b=.35,u=.055,p=.062,i=document.createElement("canvas");{document.body.style.display="flex",document.body.style.flexDirection="column",document.body.style.height="100vh",i.style.flex="1",document.body.append(i);const e=i.getBoundingClientRect();i.width=e.width,i.height=e.height}const e=i.width,t=i.height,n=i.getContext("2d"),m=n.createImageData(e,t);n.imageSmoothingEnabled=!1,n.fillStyle="#ffffff",n.fillRect(0,0,e,t);{const i=Math.floor((e-f*2)/s),a=Math.floor((t-f*2)/s),o=i*a,r=new Set;if(o>=2){const n=1,t=0,e=new Uint8Array(o+1);e.fill(n),e[0]=t,e[1]=t;for(let n=2;n*n<=o;n++)if(e[n])for(let s=n*n;s<=o;s+=n)e[s]=t;for(let t=2;t<=o;t++)e[t]&&r.add(t)}n.fillStyle="#000000",n.textAlign="center",n.textBaseline="middle",n.font=`bold ${s}px sans-serif`;const c=(e-i*s)/2,l=(t-a*s)/2;for(let e=0;e<a;e++)for(let t=0;t<i;t++){const o=e*i+t;if(!r.has(o))continue;const a=c+t*s+s/2,d=l+e*s+s/2;n.fillText(String(o),a,d,s)}}let a=new Float16Array(e*t),o=new Float16Array(e*t),l=new Float16Array(e*t),d=new Float16Array(e*t);{const{data:s}=n.getImageData(0,0,e,t);for(let n=0;n<e*t;n++){const i=s[n*4]<128;i&&(a[n]=.5,o[n]=1)}}const{data:r}=m,g=()=>{for(let n=0;n<t;n++){const i=(n+t-1)%t*e,s=n*e,r=(n+1)%t*e;for(let t=0;t<e;t++){const m=(t+e-1)%e,f=(t+1)%e,c=s+t,h=a[c],n=o[c],v=(a[i+t]+a[r+t]+a[s+m]+a[s+f])*.25-h,y=(o[i+t]+o[r+t]+o[s+m]+o[s+f])*.25-n,g=h*n*n;l[c]=h+(j*v-g+u*(1-h)),d[c]=n+(b*y+g-(u+p)*n)}}[a,l]=[l,a],[o,d]=[d,o]};r.fill(255);const v=()=>{for(let s=0,n=0;s<e*t;s++,n+=4){const i=Math.min(1,o[s]*4)*255;r[n]=i,r[n+1]=i,r[n+2]=i}n.putImageData(m,0,0)};let c=0;setTimeout(()=>{c=1},2e3),setTimeout(()=>{c=3},5e3);const h=()=>{for(let e=0;e<c;e++)g();v(),requestAnimationFrame(h)};requestAnimationFrame(h)}</script>
+
+</body>
+</html>

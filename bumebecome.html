@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="bumebecome">
+	<meta property="og:author" content="Xyh Tamura">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Xyh Tamura for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/bumebecome.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/bumebecome.html">
+	<title>bumebecome (Taper #17)</title>
+
+<!-- “bumebecome” Copyright (C) 2026 Xyh Tamura
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/bumebecome.html
+
+"bumebecome" (Taglish, "becoming") is a computational lipogram. It
+builds a lexicon from the prime-numbered letters of the Filipino
+alphabet.
+
+The alphabet's count records a history of language policy. Lope K.
+Santos's 1940 Abakada had 20 letters. An enriched alphabet approved
+in 1971 and codified through the 1976 orthographic reform had 31.
+The 1987 reform removed CH, LL, and RR as separate letters, leaving
+the 28 taught today. It retained C, F, J, Ñ, Q, V, X, and Z beyond
+Abakada for words from other Philippine languages and languages from
+elsewhere.
+
+At prime positions 2, 3, 5, 7, 11, 13, 17, 19, and 23 sit B, C, E,
+G, K, M, O, Q, and U. From those nine letters, the poem builds an
+authored lexicon of Tagalog roots and English arrivals. It selects
+each word at random, weighted toward Tagalog. Longer words may then
+pass through one of two authored infixation and reduplication rules:
+buko, bumuko, bumubuko; become, bumebecome; queue, qumuqueue. Every
+word and transformation stays within the nine-letter set.
+
+The system randomly places two or three words on each line and three,
+five, or seven lines in each stanza, so both counts are prime.
+Grammatical phrases occur by chance within those limits.
+
+These prime positions are a historical contingency of the 28-letter
+order. In the 26-letter English alphabet, the same positions yield B,
+C, E, G, K, M, Q, S, and W; only E remains among its five vowel
+letters. In the Filipino alphabet, the insertion of Ñ and NG shifts O,
+Q, and U into prime positions. The result retains three vowels and the
+affix -um-. A different official alphabet therefore produces a
+different poem.
+
+C and Q are uncommon in native Tagalog roots but admit several English
+words into this lexicon: today's alphabet is internationally hybrid by
+default. From the title, this piece asks what Filipinos and Philippine
+languages are becoming through what is institutionalized, taught,
+learned, and hybridized.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="azadi.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="drawing_the_day.html">&gt;&gt;</a><br>
+		<a href="bumebecome.html">“bumebecome”</a> by
+		<a href="about.html#tamura">Xyh Tamura</a>
+	</h1>
+</header>
+
+<style>body{background:#26382f;color:#eee8d5}#A{display:flex;flex-wrap:wrap;gap:3px;max-width:21em;margin:6vh auto 0;font:15px monospace}#A b{padding:1px 6px;opacity:.18}#A .p{opacity:1;background:#eee8d5;color:#26382f;border-radius:3px}#A .f{background:#d6b55b}#Q{max-width:21em;height:58vh;margin:4vh auto;padding:0 1em;overflow:hidden;font:italic 21px Georgia;line-height:2}</style>
+<div id=A></div><div id=Q></div>
+<script>
+let R=Math.random,I=n=>R()*n|0,K=a=>a[I(a.length)],
+L="A B C D E F G H I J K L M N Ñ NG O P Q R S T U V W X Y Z".split(" "),
+E=L.map((c,i)=>{let b=document.createElement("b");b.textContent=c;[2,3,5,7,11,13,17,19,23].includes(i+1)&&(b.className="p");A.appendChild(b);return b}),
+W="oo mo ko buo buko kubo kuko ube ubo gugo bukbok bugbog kubkob ugok bugok".split(" "),
+B="be me um emu oboe moo book boom cook emcee become queue cue come cube ego q g go".split(" "),
+D=_=>Q.appendChild(document.createElement("div")),
+F=w=>{for(let c of w){let b=E[L.indexOf(c.toUpperCase())];b.classList.add("f");setTimeout(_=>b.classList.remove("f"),700)}},
+e=D(),n=0,m=0,M=K([3,5,7]),
+tick=_=>{
+let w=R()<.12?K(B):K(W),r=R(),v="oue".includes(w[0]);
+w.length>2&&r<.26&&(w=r<.14?v?"um"+w:w[0]+"um"+w.slice(1):v?"um"+w[0]+w:w[0]+"um"+(w[1]<"f"?w[1]:"u")+w);
+e.textContent+=(e.textContent?" ":"")+w;F(w);
+++n>=2+I(2)&&(n=0,e=D(),++m>=M&&(m=0,M=K([3,5,7]),e.textContent="\xa0",e=D()));
+Q.scrollTop=1e9;
+setTimeout(tick,500+R()*1100)};
+tick();
+</script>
+</body>
+</html>

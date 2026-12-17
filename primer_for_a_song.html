@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Primer for a Song">
+	<meta property="og:author" content="Xyh Tamura">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A poem by Xyh Tamura for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/primer_for_a_song.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/primer_for_a_song.html">
+	<title>Primer for a Song (Taper #17)</title>
+
+<!-- “Primer for a Song” Copyright (C) 2026 Xyh Tamura
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/primer_for_a_song.html
+
+Primer for a Song uses the prime numbers to reimagine what song and
+voice can be. Its source is additive, made from a fundamental and the
+prime-numbered partials 2, 3, 5, 7, and 11. Two filters give it formants
+at prime multiples of 55 Hz. These formants help suggest the sensation
+of hearing vowels. Noise shaped at prime multiples of 470 Hz gives the
+voice consonants. Vowels are randomly chosen through the IPA vowel
+chart, as are consonants: some that remain textual, and some that are
+attempted to be articulated by the voice.
+
+At each listening the poem draws a new scale of seventeen pitches from
+the human vocal range. This makes its set of pitches entirely unlike
+any human musical systems. Its melodic motion favors nearby notes and
+bends into phrases, lines, and breaths. Songs unfold in verses of three,
+five, or seven lines, each with three, five, or seven syllables. While
+the sound source and pitch sets do not resemble human bodies or
+systems, these generated lines are all still singable by a human, with
+attention to vocal range and breath.
+
+The result is melodic glossolalia: not quite language and unfamiliar
+melody, maybe a song that seems to precede both, or maybe a song
+that could be in the future, or a dream.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id="nav">
+	<h1>
+		<a href="drawing_the_day.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #17 :
+		Prime</a> : Fall 2026 &nbsp; 
+		<a href="shockwaves.html">&gt;&gt;</a><br>
+		<a href="primer_for_a_song.html">“Primer for a Song”</a> by
+		<a href="about.html#tamura">Xyh Tamura</a>
+	</h1>
+</header>
+<style>body{background:#eed;color:#423}#P{all:unset;width:100%}#P,#Q{display:block;max-width:21em;margin:4vh auto;line-height:1.9;padding:0 1em}#Q{height:78vh;overflow:hidden;white-space:pre}</style>
+<button id=P>tap to sing</button><div id=Q></div>
+<script>
+let R=Math.random,I=n=>R()*n|0,K=a=>a[I(a.length)],T=[3,5,7],
+Z=(p,v,t)=>p.exponentialRampToValueAtTime(v,t),Y=(p,v,t,c)=>p.setTargetAtTime(v,t,c),
+S=[...Array(17)].map(_=>98*2**(R()*2.2)).sort((a,b)=>a-b),
+G="iɨueəoɛʌɔæaɑ",j=0,U,
+X=new AudioContext(),C=t=>X['create'+t](),
+b=X.createBuffer(1,4e4,4e4),d=b.getChannelData(0),
+v=C('Oscillator'),w=C('Gain'),n=C('BufferSource'),A=C('Gain'),M=C('Gain'),E=C('Gain'),
+[F,J,B]=[0,0,0].map(_=>(f=C('BiquadFilter'),f.type='bandpass',f)),
+O=[1,2,3,5,7,11].map(h=>{let o=C('Oscillator'),g=C('Gain');g.gain.value=.8/h;o.connect(g).connect(F);g.connect(J);w.connect(o.detune);o.start();return[o,h]}),
+W=(s,t)=>setTimeout(()=>{Q.textContent+=s;Q.scrollTop=1e9},(t-X.currentTime)*1e3),
+V=_=>{
+let t=X.currentTime+.2,a=R()<.5||-1,L=K(T);
+for(l=0;l<L;l++){
+Y(A.gain,.5,t,.06);
+let N=K(T);
+for(s=0;s<N;s++){
+j=Math.abs(j+I(5)-2+(s*2<N?a:-a))%17;
+let f=S[j],p=K([5,7,11,13]),q=K([13,17,19,23,29,37,43]),d=.2+R()*.3,y='';
+if(R()<.6){let c=I(6);y="hkpʃts"[c];B.frequency.setValueAtTime(470*[2,3,5,7,11,13][c],t);Y(E.gain,.3,t,.01);Y(E.gain,0,t+(c>2?.07:.03),.02);t+=.07}
+O.map(z=>Z(z[0].frequency,f*z[1],t+.09));
+Z(F.frequency,55*p,t+.06);
+Z(J.frequency,55*q,t+.06);
+s>N-2&&(d*=1.8);
+W(y+G[((p>5)+(p>7)+(p>11))*3+(q<31)+(q<19)],t);
+t+=d}
+W('\n',t);Y(A.gain,0,t,.05);t+=.3+R()*.5}
+W('\n',t);
+setTimeout(V,(t+.8+R()-X.currentTime)*1e3)};
+for(l=0;l<4e4;)d[l++]=R()-.5;
+A.gain.value=0;A.connect(M).connect(X.destination);
+[F,J].map(f=>{f.Q.value=9;f.connect(A)});
+v.frequency.value=5;w.gain.value=9;v.connect(w);v.start();
+E.gain.value=0;
+n.buffer=b;n.loop=1;n.connect(B).connect(E).connect(M);n.start();
+X.onstatechange=_=>U||(U=1,P.textContent='mute',P.onclick=_=>P.textContent=(M.gain.value^=1)?'mute':'unmute',V());
+onclick=_=>X.resume();
+</script>
+</body>
+</html>
