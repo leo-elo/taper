@@ -55,7 +55,7 @@ that counts names.
 
 <div id=p></div>
 <script>
-document.write("<style>body{background:#f7f6f2;}#p{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:92%;font:1.5em/2.7 Georgia,serif;margin:0;color:#161512}p{margin:0;cursor:pointer;user-select:none;-webkit-touch-callout:none;transform:translateY(calc((1 - max(var(--v,0),var(--w,0)))*.6em));transition:transform .2s}i{color:#b0ab9b}u{position:absolute;left:0;right:0;top:64%;font:italic .5em/1 Georgia,serif;color:#8a8576;text-decoration:none;transform:rotate(-2deg);opacity:calc(1 - var(--v,0)*3)}</style>")
+document.write("<style>html{background:#f7f6f2;}#p{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:92%;font:1.5em/2.7 Georgia,serif;margin:0;color:#161512}p{margin:0;cursor:pointer;user-select:none;-webkit-touch-callout:none;transform:translateY(calc((1 - max(var(--v,0),var(--w,0)))*.6em));transition:transform .2s}i{color:#b0ab9b}u{position:absolute;left:0;right:0;top:64%;font:italic .5em/1 Georgia,serif;color:#8a8576;text-decoration:none;transform:rotate(-2deg);opacity:calc(1 - var(--v,0)*3)}</style>")
 A="Start over.~First coat.|Nobody is watching.~Nobody sees it.|I got it wrong first.~Everything you see needs it.|None of this ever stayed up alone.~I painted this over something worth keeping.".split("|").map(s=>s.split("~").map(t=>t.split(" ")))
 K="taper17.primer";N=[];H=[];V=A.map(_=>0);W=A.map(_=>0);P=-1
 try{N=JSON.parse(localStorage[K])||[]}catch(e){}
