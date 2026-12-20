@@ -75,10 +75,10 @@ they all love. https://yooksel.com/.
 	body { margin:0 ; overflow:hidden }
 	#nav, #nav *, #nav ::before, #nav ::after { all:revert }
 	#nav { background-color:#fff ; color:#000 ; position:relative ; z-index:1000 }
-	#nav > h1 { margin:0 ; font-size:12px ; font-family:monospace ; border-bottom:1px #000 solid ; padding:5px 110px 5px 10px ; line-height:17px }
+	#nav > h1 { margin:0 ; font-size:12px ; font-family:monospace ; border-bottom:1px #000 solid ; padding:5px 160px 5px 10px ; line-height:17px }
 	#nav a { color:#44f ; text-decoration:none }
 	#taper-tools { position:absolute ; top:0 ; right:5px ; bottom:1px ; display:flex ; align-items:center }
-	#nav button { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; color:#44f ; font:bold 16px monospace ; cursor:pointer }
+	#nav button, #taper-tools a { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; color:#44f ; font:bold 16px monospace ; text-align:center ; cursor:pointer }
 	#taper-modal { box-sizing:border-box ; max-width:min(40em, 100% - 2em) ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
 	#taper-modal form { float:right }
 	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
@@ -127,18 +127,18 @@ addEventListener("DOMContentLoaded", () => {
 <body>
 <header id=nav>
 	<h1>
-		<a href="primer_for_a_song.html" aria-label="Previous">&lt;&lt;</a>&nbsp;
 		<a href="index.html">Taper #17:
-		Prime</a>, Fall 2026&nbsp;
-		<a href="sieve.html" aria-label="Next">&gt;&gt;</a><br>
+		Prime</a>, Fall 2026<br>
 		<a href="shockwaves.html">"Shockwaves"</a> by
 		<a href="about.html#yuksel">Hamid Yuksel</a>
 	</h1>
-	<!-- HEADER TOOLS: SOURCE CODE, ABOUT, FULLSCREEN -->
+	<!-- HEADER TOOLS: SOURCE CODE, ABOUT, FULLSCREEN, PREVIOUS, NEXT -->
 	<div id="taper-tools">
 		<button id="taper-view" aria-label="Poem source code" title="Poem source code">&lt;/&gt;</button>
 		<button id="taper-info" aria-label="About this poem" title="About this poem">?</button>
 		<button id="taper-fullscreen" aria-label="Fullscreen" title="Fullscreen">&#x26F6;</button>
+		<a href="primer_for_a_song.html" aria-label="Previous">&lt;&lt;</a>
+		<a href="sieve.html" aria-label="Next">&gt;&gt;</a>
 	</div>
 	<!-- MODALS: ABOUT AND SOURCE CODE -->
 	<dialog id="taper-modal" closedby="any">
