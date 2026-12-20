@@ -106,7 +106,7 @@ systems. See https://xyhtamura.github.io/.
 	#nav a, #nav button { color:#44f ; text-decoration:none }
 	#taper-tools { position:absolute ; top:0 ; right:5px ; bottom:1px ; display:flex ; align-items:center }
 	#nav button { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; font:bold 16px monospace ; cursor:pointer }
-	#taper-modal { max-width:40em ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
+	#taper-modal { box-sizing:border-box ; max-width:min(40em, 100% - 2em) ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
 	#taper-modal form { float:right }
 	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
 </style>
