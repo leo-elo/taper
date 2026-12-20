@@ -82,11 +82,13 @@ systems. See https://xyhtamura.github.io/.
 
 <style>
 	body { margin:0 ; overflow:hidden }
-	a, header button { color:#44f ; text-decoration:none }
-	header { background-color:#fff ; color:#000 ; position:relative ; z-index:1000 }
-	header > h1 { margin:0 ; font-size:12px ; font-family:monospace ; border-bottom:1px #000 solid ; padding:5px 110px 5px 10px ; line-height:17px }
+	a { color:#44f ; text-decoration:none }
+	#nav, #nav *, #nav ::before, #nav ::after { all:revert }
+	#nav { background-color:#fff ; color:#000 ; position:relative ; z-index:1000 }
+	#nav > h1 { margin:0 ; font-size:12px ; font-family:monospace ; border-bottom:1px #000 solid ; padding:5px 110px 5px 10px ; line-height:17px }
+	#nav a, #nav button { color:#44f ; text-decoration:none }
 	#taper-tools { position:absolute ; top:0 ; right:5px ; bottom:1px ; display:flex ; align-items:center }
-	header button { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; font:bold 16px monospace ; cursor:pointer }
+	#nav button { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; font:bold 16px monospace ; cursor:pointer }
 	#taper-modal { max-width:40em ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
 	#taper-modal form { float:right }
 	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
