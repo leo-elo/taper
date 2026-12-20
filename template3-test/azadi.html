@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta property="og:title" content="azadi">
+	<meta name="author" content="Harshit Singh">
+	<meta name="description" content="A tiny computational poem by Harshit Singh for Taper #17">
+	<meta property="og:site_name" content="Taper">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="A tiny computational poem by Harshit Singh for Taper #17">
+	<meta property="og:image" content="https://taperzine.org/17/images/azadi.jpg">
+	<meta property="og:url" content="https://taperzine.org/17/azadi.html">
+	<meta name="twitter:card" content="summary_large_image">
+	<title>azadi (Taper #17)</title>
+
+<!-- "azadi" Copyright (C) 2026 Harshit Singh
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #17: Prime, Fall 2026:
+
+https://taperzine.org/17/azadi.html
+
+*** BEGIN TEMPLATE INSTRUCTIONS ***
+* All poem code goes between the closing header and closing body
+tags below, and must not exceed 2KB (2048 bytes). Do not place code
+anywhere else in the template.
+* Insert your poem title, creative statement, process statement, and 
+artist bio in the designated areas below, all wrapped to 72 characters,
+and using straight quotes "" and apostrophes '' (no curly quotes).
+* Without removing any template punctuation, insert your author name,
+poem title, and poem filename throughout the template, making sure your
+text, capitalization, and punctuation is consistent across the file.
+* Do not modify the template in any other way.
+*** END TEMPLATE INSTRUCTIONS ***
+
+
+*** POEM TITLE ***
+azadi
+
+*** CREATIVE STATEMENT ***
+In May 2026, the chief justice of India described unemployed young
+people as "like cockroaches"—"parasites of society" who "attack the
+system." The insult became an identity: the Cockroach Janta Party, a
+youth movement against exam paper leaks, peak unemployment, and an
+education system that ruins the prime years of its youth. On 25 July
+2026, the nation-wide protests concluded with the resignation of India's
+education minister. The movement, however, continues, and the roaches
+live on.
+
+Every roach here represents a prime age—17, 19, 23, 29—the years
+in which a life is supposed to open. The age is not written on the
+roach; it is carried in its body, in how large it grows. The reader
+is invited to do what power does: crush them. The crushed stay
+flattened where they fell, and are counted. At the twenty-first
+crushing—the movement's count of students lost to suicide in the
+exam re-test crisis—the swarm turns: to a buzz synthesized in the
+browser, the living assemble into one word, spelled in capitals out
+of their own massed bodies: 'azadi', meaning freedom. It's a popular
+and historic slogan in India for raising voice against oppression.
+The reader may go on crushing, and the counter will go on counting,
+but every roach struck from the word is replaced—another crosses
+the screen to take the fallen one's place, and the word never comes
+apart. Freedom, here, is written by the crushed themselves, and no
+amount of crushing can unspell it.
+
+This piece builds on the code of Mark Sample's "Work (16 Hour Days, 80
+Hour Weeks)", published in Taper #16, and is indebted to it:
+
+https://taperzine.org/16/work.html
+
+A note on process: the concept, the poetics, and the editorial decisions
+in this piece are mine. I used a large language model (Claude) to add
+the Web Audio routines and remove extra characters. Every line was
+written, read, tested, and revised by me.
+
+
+*** PROCESS STATEMENT ***
+
+
+*** ARTIST BIO ***
+Harshit Singh is a Master of Science student in Digital Humanities at
+the Indian Institute of Technology, Jodhpur. His research and creative
+practice explore the intersections of narrative studies, technology, and
+interactive digital narratives including video games.
+
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a, header button { color:#44f ; text-decoration:none }
+	header { background-color:#fff ; color:#000 ; position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:monospace ; border-bottom:1px #000 solid ; padding:5px 110px 5px 10px ; line-height:17px }
+	#taper-tools { position:absolute ; top:0 ; right:5px ; bottom:1px ; display:flex ; align-items:center }
+	header button { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; font:bold 16px monospace ; cursor:pointer }
+	#taper-modal { max-width:40em ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
+	#taper-modal form { float:right }
+	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
+</style>
+<!-- HEADER TOOLS AND MODAL -->
+<script>
+addEventListener("DOMContentLoaded", () => {
+	// HELPERS
+	const $ = id => document.getElementById(id), root = document.documentElement,
+		modal = $("taper-modal"),
+		el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text }),
+		paras = text => (text || "").trim().split(/\n\s*\n/).filter(Boolean).map(p => p.replace(/\s+/g, " ")),
+		show = (...nodes) => {
+			nodes = nodes.filter(n => n.textContent);
+			modal.setAttribute("aria-label", nodes[0]?.textContent ?? "");
+			$("taper-text").replaceChildren(...nodes);
+			modal.showModal();
+		},
+		about = {};
+	let code = "";
+
+	// FULLSCREEN: WHOLE PAGE; HIDDEN WHERE NOT SUPPORTED
+	if (root.requestFullscreen) $("taper-fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+	else $("taper-fullscreen").hidden = true;
+
+	// ABOUT MODAL DRAWS FROM AUTHOR STATEMENTS
+	for (const n of document.head.childNodes) if (n.nodeType == 8 && n.data.includes("*** POEM TITLE ***"))
+		for (let p = n.data.split(/^\*\*\* (.+?) \*\*\*[ \t]*$/m), i = 1; i < p.length; i += 2) about[p[i]] = p[i + 1];
+	$("taper-info").onclick = () => show(
+		el("h2", paras(about["POEM TITLE"]).join(" ")),
+		...["Creative Statement", "Process Statement", "Artist Bio"].flatMap(head => {
+			const p = paras(about[head.toUpperCase()]);
+			return p.length ? [el("h3", head), ...p.map(t => el("p", t))] : [];
+		}));
+
+	// POEM SOURCE CODE
+	for (let n = $("nav").nextSibling; n; n = n.nextSibling)
+		code += n.outerHTML ?? (n.nodeType == 8 ? "<!--" + n.data + "-->" : n.data);
+	if (location.protocol != "file:") fetch(location.href).then(r => r.text()).then(t => {
+		const i = t.indexOf("</header>", t.indexOf("<body")), j = t.lastIndexOf("</body>");
+		if (i > -1 && j > i) code = t.slice(i + 9, j);
+	});
+	$("taper-view").onclick = () => show(el("h2", "Poem source code"), el("pre", code.trim()));
+});
+</script>
+</head>
+<body>
+<header id=nav>
+	<h1>
+		<a href="preliminary.html" aria-label="Previous">&lt;&lt;</a>&nbsp;
+		<a href="index.html">Taper #17:
+		Prime</a>, Fall 2026&nbsp;
+		<a href="bumebecome.html" aria-label="Next">&gt;&gt;</a><br>
+		<a href="azadi.html">"azadi"</a> by
+		<a href="about.html#singh">Harshit Singh</a>
+	</h1>
+	<!-- HEADER TOOLS: SOURCE CODE, ABOUT, FULLSCREEN -->
+	<div id="taper-tools">
+		<button id="taper-view" aria-label="Poem source code" title="Poem source code">&lt;/&gt;</button>
+		<button id="taper-info" aria-label="About this poem" title="About this poem">?</button>
+		<button id="taper-fullscreen" aria-label="Fullscreen" title="Fullscreen">&#x26F6;</button>
+	</div>
+	<!-- MODALS: ABOUT AND SOURCE CODE -->
+	<dialog id="taper-modal" closedby="any">
+		<form method="dialog"><button aria-label="Close" title="Close">&#xD7;</button></form>
+		<div id="taper-text"></div>
+	</dialog>
+</header>
+
+<style>canvas{position:fixed;inset:0;cursor:crosshair}</style><canvas id=v></canvas><script>const x=v.getContext("2d"),M=Math,r9=M.random,P=[17,19,23,29],k=document.createElement("canvas"),K=k.getContext("2d");let W,H,R=[],S=[],Q=[],T=g=q=0,au,G,o,r,i;const rs=()=>{W=v.width=k.width=innerWidth;H=v.height=k.height=innerHeight;K.font="italic 900 "+W/5.3+"px serif";K.letterSpacing=W/60+"px";K.textAlign="center";K.fillText("AZADI",W/2,H/2+W/15);let E=K.getImageData(0,0,W,H).data;Q=[];for(i=0;i<W;i+=W/90)for(let j=0;j<H;j+=W/90)if(E[(~~j*W+~~i)*4+3])Q.push(i,j);x.textAlign="center";x.textBaseline="middle"};rs();onresize=rs;const A=(X,Y)=>R.push({n:P[r9()*4|0],x:X??r9()*W,y:Y??(T%2?-9:H+9),a:r9()*7});for(i=7;i--;)A(r9()*W,r9()*H);onpointerdown=e=>{if(!au){au=new AudioContext;o=au.createOscillator();G=au.createGain();o.type="sawtooth";o.connect(G);G.connect(au.destination);G.gain.value=0;o.start()}g=1;i=R.findIndex(r=>M.hypot(r.x-e.clientX,r.y-e.clientY)<22);if(i<0)return;r=R[i];R.splice(i,1);S.push(r);q++;G.gain.value=.4;A();A();if(r.t>-1)R.at(-1).t=r.t;if(q>20)for(i=Q.length/2;i--;)R[i]||A(),R[i].t=i};const L=()=>{T++;if(R.length<460&&r9()<q/80)A();if(au){o.frequency.value=50+R.length/5+r9()*30;G.gain.value=R.length/3e3}x.fillStyle="#ded7c6";x.fillRect(0,0,W,H);for(let s of S){x.save();x.translate(s.x,s.y);x.rotate(s.a);x.scale(1,.3);x.globalAlpha=.4;x.font="26px serif";x.fillText("🪳",0,0);x.restore()}for(r of R){let s=M.min(16+r.n,W/14),sp=2;if(r.t>-1){s=W/50;let dx=Q[2*r.t]-r.x,dy=Q[2*r.t+1]-r.y;if(dx*dx+dy*dy>16){r.a=M.atan2(dy,dx)+r9()/2-.25;sp=4}else{r.a+=r9()-.5;sp=.3}}else r.a+=r9()*.4-.2;r.x=(r.x+M.cos(r.a)*sp+W)%W;r.y=(r.y+M.sin(r.a)*sp+H)%H;x.save();x.translate(r.x,r.y);x.rotate(r.a+1.6+M.sin(T+r.n)*.2);x.font=s+"px serif";x.fillText("🪳",0,0);x.restore()}x.fillStyle="#241309";if(q)x.font="12px serif",x.fillText(q+" crushed",W-60,H-20);if(!g)x.font="15px serif",x.fillText("crush them.",W/2,H-40);requestAnimationFrame(L)};L()</script>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>About Taper #17</title>
+
+<!-- Taper #17 about page, Copyright (c) 2026 Taper Zine
+
+About Taper #17 : Prime
+
+An online literary magazine, published by Taper Zine
+
+https://taperzine.org/17/about.html
+
+This ABOUT page and the INDEX to Taper #17 are licensed under the
+Creative Commons Attribution-NoDerivatives 4.0 International license:
+
+https://creativecommons.org/licenses/by-nd/4.0/
+
+The rest of the issue offers all of these permissions and more, as all
+individual poems are licensed under an all-permissive free software
+license.
+
+-->
+
+<style>
+		:root {
+			/* body */
+			--bodyBg: #000000;
+			/* header */
+			--headerDiv: #1d448b;
+			--headerBorder: #fec726;
+			--headerLinks: #fec726;
+			--headerFontColor: #ffffff;
+			/* authors list */
+			--authorsList: #1d448b;
+			--authorsListBios: #fec726;
+			--authorListLinks: #fec726;
+			--authorNames: #000000;
+			/* summary */
+			--summaryBg: #fec726;
+			--summaryLinks: #666666;
+			--summaryFontColor: #000000;
+			/* license */
+			--licenseBg: #ffffff;
+			--licenseLinks: #666666;
+			--licenseFontColor: #000000;
+			/* degrade */
+			--degrade1: #ed2725;
+			--degrade2: #1d448b;
+			--degrade3: #fec726;
+			--degrade4: #ffffff;
+		}
+
+		body {
+			background-color: var(--bodyBg);
+			margin: 3vw 12vw 8vw 12vw;
+			color: var(--headerFontColor);
+			font-size: 1.2em; /* Taper #17 */
+			font-family: monospace; /* Taper #17 */
+		}
+
+		li::marker {
+			color: #ff0000; /* Taper #17 */
+		}
+
+    a {
+        color: var(--headerLinks);
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    header {
+        margin: 0;
+        padding: 2vh;
+        background-color: var(--headerDiv);
+        color: var(--headerFontColor);
+        border: thick solid var(--headerBorder); /* Taper #17 */
+    }
+
+    #submissions, #contributors, #license {
+        background-color: var(--authorsList);
+        margin-top: 1vw;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 2.4em;
+        font-weight: normal;
+        line-height: 1.2em;
+        height: 20vh;
+    }
+
+    h1, h2, h3 {
+        text-align: center;
+    }
+
+    div {
+        margin: 0;
+        padding: 1vw;
+        font-size: 1.05em;
+    }
+
+    .author {
+        color: var(--authorNames);
+        background-color: var(--authorsListBios);
+    }
+
+    .author a {
+        color: var(--headerDiv);
+        text-decoration: none;
+    }
+
+    .author a:hover {
+        text-decoration: underline;
+    }
+
+    .author,
+    #license {
+        margin-top: 8vh;
+        padding: 2vw;
+    }
+
+    #license {
+        background-color: var(--licenseBg);
+        color: var(--licenseFontColor);
+    }
+
+    #license a {
+        color: var(--licenseLinks);
+        text-decoration: none;
+    }
+
+    #license a:hover {
+        text-decoration: underline;
+    }
+
+    #content {
+        text-align: center;
+    }
+
+    #content a {
+        color: var(--headerLinks);
+        font-weight: bold;
+    }
+
+</style>
+</head>
+
+<body>
+<header id="nav">
+    <div style="height:3vh"></div>
+    <h1>
+        <a href="index.html">Taper #17: Prime</a> <br>
+        Fall 2026
+    </h1>
+    <div><i>Taper</i> is an online literary journal for computational poetry and literary art published twice yearly by <a href="//badquar.to/">Taperzine</a>.
+    </div>
+    <div>Each issue is edited by a collective. For the seventeenth issue, the editorial collective consisted of <a href="#chang">Angela Chang</a>, <a href="#duvvoori">Kavi Duvvoori</a>, <a href="#flores">Leonardo Flores</a>, <a href="#mar">ϻaᴚ༄</a>, <a href="#rosa">Agustin Rosa</a>, <a href="#shewolfe">Helen Shewolfe Tseng</a>, and <a href="#wu">kathy wu</a>. The editors make all decisions, work with authors, produce each issue, and choose the theme for the next issue; publisher Nick Montfort offers some help at the initial and final stages of the workflow.
+    </div>
+    <div>Our usual constraint was applied: The core part of each poem—the HTML on the page after the header—can be no more than a tiny 2KB (2048 bytes). The work in this issue is written in HTML5, using ES6. It has been tested across platforms on current-generation browsers, but some of the pieces included may not work on earlier browsers, such as Internet Explorer, or on mobile devices.
+    </div>
+    <div>We encourage readers to view the source code (Ctrl/Command + U) in order to read the artists’ statements as well as the code itself. Be creative when exploring the pieces; some of them are interactive, which you can discover through experimentation or by reading the source code. We invite remixes of published <i>Taper</i> works in future issues.
+    </div>
+    <div style="text-align:center"><a href="index.html"><i>Taper</i> #17 contents</a></div>
+</header>
+
+<div id="submissions">
+    <h2 id="submit">Submissions for Issue #18</h2>
+    <p>All are welcome to submit for possible publication in future issues, but please see the information about our reading periods and the specific calls for each issue. We plan for the information about each N+1<sup>th</sup> issue to be included with the release of the N<sup>th</sup> issue.</p>
+
+    <p>For <i>Taper</i> #18, we invite submissions in response to the theme “<i>TBA</i>.” Here at <i>Taper</i>,.... For our eighteenth issue, which will launch on our new home at <a href="https://taperzine.org">taperzine.org</a>, we welcome computationally poetic explorations with prime numbers, of which 17 is a member (as well as both a Leyland prime and Fermat prime), or works drawing from words that have “prime” as their root, denoting what is first and fundamental (e.g., primal, primordial, primate, primer). Incidentally, there are 17 elementary particles in the Standard Model of physics; the Tarot’s 17th Major Arcana card, The Star; and the 17th letter in the English and Latin alphabets, Q, which might also suggest a Prime Directive. Several of these terms also invoke cultural antecedents and origins (sometimes through a colonial gaze), pointing toward the pasts, ancestral inheritances, and philosophical traditions we revive, forget, or recombine in new arrangements. Works that engage with 17-syllable poetic forms, such as haiku or Allen Ginsberg’s “American Sentence,” are also encouraged.</p>
+
+    <h3>Submission Details</h3>
+    <ul style="line-height: 1.5">
+        <li><a href="template.zip">Download our template in a zip file</a> so that you can edit it. After you have it and have unzipped it, edit only two parts of the file: the long comment at the top, which will hold your title, your name, and a creative statement from you, and the very end of the file, where your tiny computational poem is to be placed.
+        </li>
+        <li>All code (in the form of ES6, CSS, and HTML) must be placed between the template’s closing header tag (&lt;/header&gt;) and the closing body tag (&lt;/body&gt;), must be valid HTML5, and must fit within 2KB (2048 bytes).
+        </li>
+        <li>​​After completing your work, please use the <a href="https://validator.w3.org/#validate_by_input">W3C validator</a> to check for warnings and errors. Identifying these errors is essential to ensure the piece functions correctly across different browsers and continues to work well over time. Features that are <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference">supported across browsers</a> may be accepted even if they result in a warning, but there is value in getting work to validate. (An exception is made for using &lt;style&gt; tags within your poem code; please do not modify the template's stylesheet.)
+        </li>
+        <li>Although standard compression and minification can make the source code of many <i>Taper</i> works difficult to understand, we must establish limits on the code's complexity and (lack of) legibility. Consequently, we won’t publish pieces that use exec or regex eval functions.
+        </li>
+        <li>Submissions should not use any external libraries or APIs, nor link to any external resources, including fonts. This is so that pages will be self-contained following <i>Taper</i>’s vision. It also has the practical purpose of allowing all of <i>Taper</i>’s work to be viewed without a network connection, for instance, in a gallery setting.
+        </li>
+        <li>Please follow the spirit of the constraints and avoid bypassing the size limit through techniques such as parsing the comment section to inject assets or content into the code. When in doubt, please reference prior issues and works to see what we have published in the past. This is also helpful when questions arise regarding use of the template.
+        </li>
+        <li>While <i>Taper</i> has prioritized desktop display and interaction, please also check that your work is reasonably viewable on mobile and narrower screen widths.
+        </li>
+        <li>Please refer to this About page for <a href="#license">license</a> terms under which all poems have been and will be released; by submitting to <i>Taper</i> #17, you agree that, if we accept your work, we may release it, copyright by you, under this same short all-permissive license. Since you are submitting the work to us in the provided template, this will be part of your submission.
+        </li>
+    </ul>
+    <h3>Timeline</h3>
+    <p>Submissions for this issue will be accepted until <b>August 17, 2026</b> at <b>11:59 PM AoE</b>. <i>Taper</i> #17 will be published in Fall 2026. There will be no deadline extensions.</p>
+
+    <p>We invite submissions for <i>Taper</i> #17 at <b>submit@taperzine.org</b>. Simply attach your work in one zip file containing your HTML files (up to five per author will be considered). You should then receive an email acknowledging our receipt of your work within a few days. </p>
+</div>
+
+<div id="contributors">
+
+<div class="author" id="agarwal">
+<b>Himadri Agarwal</b> (<a href="sieve.html">“The Sieve”</a>) is a doctoral candidate in English at the University of Maryland, College Park, and co-director of the Small Games Lab at the Maryland Institute for Technology in the Humanities. Her research and creative practice explore memory, migration, and the mundane in its different forms. She makes experimental games and interactive art using small game engines like Twine and Bitsy, creative coding, and physical computing. Her works include <i>Packing List for Moving Across Oceans</i>, <i>Thanking N</i>, <i>The Suitcase Project</i>, and more. She has pieces forthcoming in <i>ASAP/Review</i> and the <i>Journal of Interactive Technology and Pedagogy</i>. She is also the English translator of Satya Vyas’s <i>Banaras Talkies</i> (Penguin Random House, 2022).
+</div>
+
+<div class="author" id="burgess">
+<b>Helen J. Burgess</b> (<a href="17_sisters.html">“Seventeen Sisters”</a>) is Professor of English at NC State University, and Director of the PhD program in Communication, Rhetoric and Digital Media. She is editor of <i>Hyperrhiz: New Media Cultures</i>, and a keen connoisseur of experimental editing practices and critical crafting.
+</div>
+
+<div class="author" id="chang">
+<b>Angela Chang</b> (<a href="primordial_events.html">“Primordial Events”</a>) enjoys tinkering with technology to craft shared experiences and bring people closer together. She researches how sensorial design can enhance cognition, collaboration, and presence. Chang is interested in simplifying representations of hidden or complex relationships to improve understanding and communication. People across five continents, from rural children in Ethiopia to audiences in Japan, have experienced her work. She founded <a href="http://tinkerstories.com">TinkerStories</a> to encourage parents to learn storytelling rituals that help with early literacy. She is a member of the <a href="https://tropetank.com">MIT Trope Tank</a>, the <a href="http://berkleyculturalcouncilma.org">Berkley Cultural Council</a>, the <a href="https://friendsofdightonrockmuseum.com/">Friends of Dighton Rock Museum</a>, and an alumna of the <a href="https://www.media.mit.edu/">MIT Media Lab</a>. See <a href="https://www.anjchang.com/">anjchang.com</a>.
+</div>
+
+<div class="author" id="durand">
+<b>Sébastien Durand</b> (<a href="prime_minister.html">"Prime Minister"</a>) is a French-born visual and sound composer, researcher, and archivist based in Tenerife, Canary Islands. After studying graphic art and computer animation at ESMA Montpellier and years of experimental music and DIY projects in France, he now develops archaeo-sonic projects exploring Canary Islands imaginary soundscapes, and collaborates on the multimedia triptych Exercitia Spiritualia Animae. His work uses electronic performance to transform image and sound in an effort to decolonize cultural artefacts. For more, see journauxindiens.net
+</div>
+
+<div class="author" id="duvvoori">
+<b>Kavi Duvvoori</b> (<a href="semantic_prime.html">“Semantic Prime”</a>) is a writer and graduate worker in UWaterloo, on the Haldimand tract. Their interests include experimental and constrained literature, birds, borders, speculative fiction, lists, linguistics, the limits of language, math, queer failure, worldbuilding, avoiding the enclosure of language itself, sauteing, and maps. See <a href="https://titleduntitled.name">titleduntitled.name</a>.
+</div>
+
+<div class="author" id="flores">
+<b>Leonardo Flores</b> (<a href="whack_an_ai.html">“Whack an AI Feature”</a>) is a cyborg creative coder, academic administrator, educator, editor, and scholar. Hecho en Puerto Rico. Learn more about his work in <a href="https://leonardoflores.net/">leonardoflores.net</a>.
+</div>
+
+<div class="author" id="goodale">
+<b>Ian Goodale</b> (<a href="primum_mobile.html">“Primum Mobile”</a>) is a writer and librarian from Austin, TX. His first novel, <a href="https://diachroneitybooks.com/Molehills-in-Heaven"><i>Molehills in Heaven</i></a>, was recently published by Diachroneity Books. He can be found at <a href="https://www.iangoodale.com/">iangoodale.com</a>.
+</div>
+
+<div class="author" id="hahn">
+<b>Evan Hahn</b> (<a href="prime_slime.html">“Prime Slime”</a>) is a computer programmer. <a href="https://evanhahn.com/">https://evanhahn.com/</a>
+</div>
+
+<div class="author" id="hsieh">
+<b>Chen Hsieh</b> (<a href="just_in_case.html">“Just in Case”</a>, <a href="primer.html">“Primer”</a>, <a href="seventeen_spellings.html">“Seventeen Spellings”</a>) studies computational biology at the University of Georgia. He enjoys how words sound, especially when they have many meanings; trusts the effort that never shows in the finished thing; and keeps a long list of tasks to start tomorrow.
+</div>
+
+<div class="author" id="hussain">
+<b>Nabeera Hussain</b> (<a href="samandar.html">"Samandar Ka Sitaara"</a>) is a creative technologist, software engineer, researcher and human being. She is the founder of <a href="http://codecircles.neocities.org/">Code Circles</a>, a community building initiative based in Karachi, Pakistan which explores coding for intention, community and fun. You can learn more about the community and her work here: <a href="https://instagram.com/codecircles">@codecircles</a>.
+
+</div>
+
+<div class="author" id="jenkins">
+<b>Hannah Jenkins</b> (<a href="star_crosser.html">“Star-crosser”</a>) is a poet and editor living on Gadigal and Wangal Country (Sydney, Australia). They are a co-founder of <a href="http://crawlspace.cool/">crawlspace.cool</a>, a project to cultivate and platform artistic and poetic applications of technology. You can find more of their work at <a href="http://hannahjenkins.zone/">hannahjenkins.zone</a>.
+</div>
+
+<div class="author" id="joseph">
+<b>Chris Joseph</b> (<a href="seventeen_remain.html">“Seventeen Remain”</a>, <a href="xvii_root.html">“xvii.root”</a>) is a British/Canadian writer and artist. His past projects include <i>Inanimate Alice</i>, the interactive multimedia fiction series for children, which won the first Premio per l'arte digitale from the Italian Ministry of Culture and National Museum for 21st Century Arts; <i>Animalamina</i>, a collection of interactive multimedia poetry for children funded by the Canada Council for the Arts; and <i>Flesh & Blood</i>, winner of the 2026 Electronic Literature Organization's Robert Coover Award for a Work of Electronic Literature. See <a href="http://chrisjoseph.org/">chrisjoseph.org</a>.
+</div>
+
+<div class="author" id="kriney">
+<b>Yone Kriney</b> (<a href="kitsune_tsuki.html">“Kitsune-tsuki”</a>) is a digital access worker, creative code writer, artist, and childhood educator based in Philadelphia. They can be found resting comfortably at <a href="https://yone.house">yone.house</a>.
+</div>
+
+<div class="author" id="kraytahny">
+<b>kRaYtAhNy</b> (<a href="periodical_bug.html">“periodical bug”</a>) is a collaborative brood of occasionally dormant poetics across friends kathy wu + Ryan Greene; as an organism they embrace a chitinous ethos of continuous shedding and a love for the thrumming bugginess of learn-as-we-go code.
+</div>
+
+<div class="author" id="madi">
+<b>Halim Madi</b> (<a href="ramz.html">“RAMZ”</a>) is a Lebanese-born computational poet and performer. He lives in San Francisco and works itinerantly. He writes poetry with language models and duels them live on stage in Singulars. His piece Borderline won the Electronic Literature Organization's Robert Coover Award in 2024.
+</div>
+
+<div class="author" id="mar">
+<b>ϻaᴚ༄</b> is a Brazilian artist and technologist. Always around thinking about language, the beach and machines. Believes in cosmopoetic-artisanal practices for the creation of artistic objects with hardware and software. See: <a href="https://teimar.com/">teimar.com</a>.
+</div>
+
+<div class="author" id="nelson">
+<b>Jason Nelson</b> (<a href="dendrohm.html">“Dendrohm”</a>) is a creator of wondrous digital poems and fictions, builder of art games and all manner of digital art creatures. He is a professor of digital writing at the University of Bergen and a PI in the Center for Digital Narrative. Aside from coaxing his students into breaking, playing, and morphing their creativity with all manner of technologies, he exhibits widely in galleries, festivals and journals and in strange tunnels, with work featured around the globe. Explore and play: <a href="https://dpoetry.com">dpoetry.com</a>
+</div>
+
+<div class="author" id="piringer">
+<b>jörg piringer</b> (<a href="ie.html">“ie”</a>) born 1974. currently living in vienna, austria. member of the institute for transacoustic research. member of the vegetable orchestra. master degree in computer science. works as a freelance artist and researcher in the fields of electronic music, radio art, sound and visual electronic poetry, interactive collaborative systems, online communities, live performance, sound installation, computer games and video art. <a href="https://joerg.piringer.net">joerg.piringer.net</a>
+</div>
+
+<div class="author" id="singh">
+<b>Harshit Singh</b> (<a href="azadi.html">“azadi”</a>) is a Master of Science student in Digital Humanities at the Indian Institute of Technology, Jodhpur. His research and creative practice explore the intersections of narrative studies, technology, and interactive digital narratives including video games.
+</div>
+
+<div class="author" id="rahimi">
+<b>Parsa Rahimi</b> (<a href="in_my_prime.html">“In My Prime”</a>) is a San Francisco-based software engineer and cinephile, driven by a passion for creating special and memorable experiences for people. Find his work at <a href="https://parsuli.com">parsuli.com</a>.
+</div>
+
+<div class="author" id="ritchey">
+<b>Glenn S. Ritchey III</b> (<a href="american_scores.html">"American Scores for the17's ever-volving histories"</a>) is a doctoral student in the Texts & Technology PhD program at the University of Central Florida. Their work in constraint-based and generative literature includes <i>Francoism</i>, a Markov-generated novel forthcoming from <a href="https://www.insidethecastle.org/">Inside the Castle</a>, and <a href="https://projects.cah.ucf.edu/mediaartsexhibits/elo2026/work/35">Like a Mountain of Sleep</a>, which was exhibited at the 2026 Electronic Literature Organization conference. Please submit your scores to score[at]glennritchey[dot]xyz.
+</div>
+
+<div class="author" id="rissaki">
+<b>Agapi Rissaki</b> (<a href="your_prime.html">“your prime”</a>) is a researcher and creative technologist living between San Francisco, California, and Athens, Greece. Her work explores the interplay of movement and computation. See <a href="https://agapir.github.io/">https://agapir.github.io/</a>.
+</div>
+
+<div class="author" id="rosa">
+<b>Agustin Rosa</b> (<a href="preliminary.html">“Preliminary Findings on Indivisible Verse”</a>) is an artist, writer and editor from Rosario, Argentina. His work explores speculative storytelling, digital interfaces as well as traditional book- and object-making techniques. He is the editor-in-chief of Dead Alive Press, a press and online space that serves as a platform for experimental artists working at the intersection of technology and storytelling. He is one of the founders of Sleepwalker Collective, a DIY curation space serving local Baltimore artists. He is an alumni of School for Poetic Computation and has earned a BA in Creative Writing from Columbia University and an MFA in Studio Art at Maryland Institute College of Art. He is currently based in Baltimore, Maryland. You can see more work at <a href="https://www.rosa-studio.com/">rosa-studio.com</a>.
+</div>
+
+<div class="author" id="shewolfe">
+<b>Helen Shewolfe Tseng</b> is an interdisciplinary artist, designer, wildlife naturalist, and creative technologist based in San Francisco, California. For more signs of life, see <a href="https://shewolfe.co">shewolfe.co</a> and <a href="https://instagram.com/wolfchirp">@wolfchirp</a>.
+</div>
+
+<div class="author" id="tamura">
+<b>Xyh Tamura</b> (<a href="bumebecome.html">“bumebecome”</a>, <a href="drawing_the_day.html">“Drawing the Day”</a>, <a href="primer_for_a_song.html">“Primer for a Song”</a>) is a Filipino/Ilonggo-Japanese transdisciplinary artist-researcher, singer-songwriter, and creative technologist based in Manila. They work through intermedia art, experimental pop, electronic literature, science, technology, and its studies, philosophy, and social action. Their practice orbits selfhood, media, posthuman relations, ecological-technological worlds, and the ways cultures metabolize systems. See <a href="https://xyhtamura.github.io/">xyhtamura.github.io</a>.
+</div>
+
+<div class="author" id="wu">
+<b>kathy wu</b> is an artist, poet, designer, and translator working across language, computation, books, fiber to pull at fraught histories of science, technology, and place. They live between Providence RI (Narragansett) and New York, NY (Lenapehoking). For more, see <a href="https://www.instagram.com/lmao_gan_ma/">@lmao_gan_ma</a> and <a href="https://pixelflower.xyz/">pixelflower.xyz</a>.
+</div>
+
+<div class="author" id="yuksel">
+<b>Hamid Yuksel</b> (<a href="shockwaves.html">“Shockwaves”</a>) is a creative technologist and frontend engineer based in Toronto. He enjoys working with a mix of visuals, writings, and interactives. He also gives a warm shout-out to his family, friends, two cats, and growing collection of houseplants that annoy a certain someone they all love. <a href="https://yooksel.com/">yooksel.com</a>.
+</div>
+
+</div>
+<div id="license">This page and the main page of <i>Taper</i> #17 are
+    offered under the <a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0
+        International</a>
+    license so you can copy and share these two pages, and the whole issue,
+    without modifications. (These pages are mainly informational; we do not
+    want you to edit the author’s biographies, modify the open call for <i>Taper
+        </i> #17, or change the way our authors and editors spell their names, for
+    instance.) Each <i>poem</i> is offered individually under a
+    <a href="https://gnu.org/prep/maintain/html_node/License-Notices-for-Other-Files.html">short
+        all-permissive free software license</a> that appears in a comment at the
+    top of each poem’s source code. That means you can use any or all of the
+    poems however you like. You are free to study, modify, and share these
+    poems, use them as the basis for projects of your own, and share your
+    modified versions, among other things.
+</div>
+<div id="content"><a href="index.html"><i>Taper</i> #17 contents</a>
+</div>
+
+</body>
+
+</html>
