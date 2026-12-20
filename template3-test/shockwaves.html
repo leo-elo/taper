@@ -100,9 +100,8 @@ addEventListener("DOMContentLoaded", () => {
 		about = {};
 	let code = "";
 
-	// FULLSCREEN: WHOLE PAGE; HIDDEN WHERE NOT SUPPORTED
-	if (root.requestFullscreen) $("taper-fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
-	else $("taper-fullscreen").hidden = true;
+	// FULLSCREEN: WHOLE PAGE
+	$("taper-fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
 
 	// ABOUT MODAL DRAWS FROM AUTHOR STATEMENTS
 	for (const n of document.head.childNodes) if (n.nodeType == 8 && n.data.includes("*** POEM TITLE ***"))
