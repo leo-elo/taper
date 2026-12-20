@@ -87,6 +87,11 @@ his work in https://leonardoflores.net/.
 	#taper-modal { box-sizing:border-box ; max-width:min(40em, 100% - 2em) ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
 	#taper-modal form { float:right }
 	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
+	@media (max-width:480px) {
+		#nav { border-bottom:1px #000 solid }
+		#nav > h1 { padding-right:10px ; border:0 }
+		#taper-tools { position:static ; justify-content:flex-end ; padding:0 5px 2px }
+	}
 </style>
 <!-- HEADER TOOLS AND MODAL -->
 <script>
