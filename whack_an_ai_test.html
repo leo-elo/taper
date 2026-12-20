@@ -80,12 +80,11 @@ his work in https://leonardoflores.net/.
 <style>
 	body { margin:0 ; overflow:hidden }
 	a, header button { color:#44f ; text-decoration:none }
-	header { margin:0 ; padding:0 ; background-color:#fff ; color:#000 ; position:relative ; z-index:1000 }
+	header { background-color:#fff ; color:#000 ; position:relative ; z-index:1000 }
 	header > h1 { margin:0 ; font-size:12px ; font-family:monospace ; border-bottom:1px #000 solid ; padding:5px 110px 5px 10px ; line-height:17px }
 	#taper-tools { position:absolute ; top:0 ; right:5px ; bottom:1px ; display:flex ; align-items:center }
 	header button { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; font:bold 16px monospace ; cursor:pointer }
-	#taper-modal { max-width:40em ; max-height:80vh ; padding:0 ; border:1px #000 solid ; font:14px/1.5 monospace }
-	#taper-modal > div { padding:10px 20px }
+	#taper-modal { max-width:40em ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
 	#taper-modal form { float:right }
 	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
 </style>
@@ -94,30 +93,30 @@ his work in https://leonardoflores.net/.
 addEventListener("DOMContentLoaded", () => {
 	// HELPERS
 	const $ = id => document.getElementById(id), root = document.documentElement,
-		modal = $("taper-modal"), full = root.requestFullscreen || root.webkitRequestFullscreen,
+		modal = $("taper-modal"),
 		el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text }),
 		paras = text => (text || "").trim().split(/\n\s*\n/).filter(Boolean).map(p => p.replace(/\s+/g, " ")),
-		show = (label, ...nodes) => {
-			modal.setAttribute("aria-label", label);
-			$("taper-text").replaceChildren(...nodes.filter(n => n.textContent));
+		show = (...nodes) => {
+			nodes = nodes.filter(n => n.textContent);
+			modal.setAttribute("aria-label", nodes[0]?.textContent ?? "");
+			$("taper-text").replaceChildren(...nodes);
 			modal.showModal();
 		},
 		about = {};
 	let code = "";
 
 	// FULLSCREEN: WHOLE PAGE; HIDDEN WHERE NOT SUPPORTED
-	if (full) $("taper-fullscreen").onclick = () => document.fullscreenElement || document.webkitFullscreenElement
-		? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : full.call(root);
+	if (root.requestFullscreen) $("taper-fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
 	else $("taper-fullscreen").hidden = true;
 
 	// ABOUT MODAL DRAWS FROM AUTHOR STATEMENTS
 	for (const n of document.head.childNodes) if (n.nodeType == 8 && n.data.includes("*** POEM TITLE ***"))
-		for (let p = n.data.split(/^\*\*\* (.+?)(?: \(.*\))? \*\*\*[ \t]*$/m), i = 1; i < p.length; i += 2) about[p[i]] = p[i + 1];
-	$("taper-info").onclick = () => show("About this poem",
+		for (let p = n.data.split(/^\*\*\* (.+?) \*\*\*[ \t]*$/m), i = 1; i < p.length; i += 2) about[p[i]] = p[i + 1];
+	$("taper-info").onclick = () => show(
 		el("h2", paras(about["POEM TITLE"]).join(" ")),
-		...["CREATIVE STATEMENT", "PROCESS STATEMENT", "ARTIST BIO"].flatMap(key => {
-			const p = paras(about[key]);
-			return p.length ? [el("h3", key.toLowerCase().replace(/\b\w/g, c => c.toUpperCase())), ...p.map(t => el("p", t))] : [];
+		...["Creative Statement", "Process Statement", "Artist Bio"].flatMap(head => {
+			const p = paras(about[head.toUpperCase()]);
+			return p.length ? [el("h3", head), ...p.map(t => el("p", t))] : [];
 		}));
 
 	// POEM SOURCE CODE
@@ -126,11 +125,8 @@ addEventListener("DOMContentLoaded", () => {
 	if (location.protocol != "file:") fetch(location.href).then(r => r.text()).then(t => {
 		const i = t.indexOf("</header>", t.indexOf("<body")), j = t.lastIndexOf("</body>");
 		if (i > -1 && j > i) code = t.slice(i + 9, j);
-	}).catch(() => {});
-	$("taper-view").onclick = () => show("Poem source code", el("h2", "Poem source code"), el("pre", code.trim()));
-
-	// CLOSE MODAL
-	modal.onclick = e => { if (e.target == modal) modal.close(); };
+	});
+	$("taper-view").onclick = () => show(el("h2", "Poem source code"), el("pre", code.trim()));
 });
 </script>
 </head>
@@ -146,15 +142,15 @@ addEventListener("DOMContentLoaded", () => {
 	</h1>
 	<!-- HEADER TOOLS: SOURCE CODE, ABOUT, FULLSCREEN -->
 	<div id="taper-tools">
-		<button type="button" id="taper-view" aria-label="Poem source code" title="Poem source code">&lt;/&gt;</button>
-		<button type="button" id="taper-info" aria-label="About this poem" title="About this poem">?</button>
-		<button type="button" id="taper-fullscreen" aria-label="Fullscreen" title="Fullscreen">&#x26F6;</button>
+		<button id="taper-view" aria-label="Poem source code" title="Poem source code">&lt;/&gt;</button>
+		<button id="taper-info" aria-label="About this poem" title="About this poem">?</button>
+		<button id="taper-fullscreen" aria-label="Fullscreen" title="Fullscreen">&#x26F6;</button>
 	</div>
 	<!-- MODALS: ABOUT AND SOURCE CODE -->
-	<dialog id="taper-modal"><div>
+	<dialog id="taper-modal" closedby="any">
 		<form method="dialog"><button aria-label="Close" title="Close">&#xD7;</button></form>
 		<div id="taper-text"></div>
-	</div></dialog>
+	</dialog>
 </header>
 
 <div id=S><style>#S{position:absolute;overflow:hidden;touch-action:manipulation;inset:45px 0 0;display:flex;flex-flow:column;align-items:center;justify-content:space-evenly;font:5vmin monospace;text-align:center;cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><text y='68' font-size='68'>🔨</text></svg>"),auto}#S,#B,#Y{transition:.3s}#Y{z-index:-1}#C b{color:#ff0}#C :nth-child(2n){color:#0f0}#B{display:flex;font-size:6vmin;z-index:1;pointer-events:none}#G{display:grid;grid:auto-flow/repeat(3,14vmin);gap:2vmin}#G>*{position:relative;font-size:12vmin;line-height:14vmin;-webkit-user-select:none;user-select:none}#G * *{position:absolute;inset:0;font-size:10vmin}#T{height:12vmin}h1{font-size:1em}#Z{position:absolute;inset:0 0 auto;margin:auto;width:7em;line-height:7.2vmin;z-index:2}#Z a{color:#ff0}</style><div id=B>😅<span id=Y>🤖</span></div><div id=G></div><b id=T></b><div id=C></div><h1 id=Z><a href="">START OVER?</a></h1><script>P='AI IMAGE SEARCH,AI POWERED OS,AUTOCOMPLETE,SUGGESTED TEXT,SPELL CHECKER,GRAMMAR CHECKER,AI SEARCH,VIBE CODING,AGENTIC AI,AI CHATBOT,AI CUSTOMER SERVICE,AI BROWSER INTEGRATION,AI MESSAGE SUMMARIES,AI TRANSCRIPTIONS,AI VOICE TO TEXT,AI TRANSLATION,AI VOICE ASSISTANTS'.split`,`,n=e=0;G.innerHTML='<div>🕳️</div>'.repeat(9);C.innerHTML='CHYUBMOARNG'.replace(/./g,'<b>$&</b>');R=Math.random,O=setTimeout,q=B.style,p=x=>x[R()*x.length|0],D=()=>{m=n>10?10:n;Y.style.marginLeft=41-m*4.4+'vmin';S.style.background=`hsl(${60+m**3*.06},100%,50%)`;q.scale=1.5**(k=n-m),q.translate=`0 ${k&&(innerHeight-B.offsetHeight)/2-45-B.offsetTop}px`,q.opacity=1-k/20;Z.hidden=n<30;Z.style.top=B.offsetTop+'px'},N=()=>O(W,2e3*(1+R())*.96**e++),W=()=>{var F=[...G.children].filter(h=>!h.children[0]),b,l,t,E;if(F.length>4){b=document.createElement('div');b.innerText='🤖';l=T.innerText=p(P);E=w=>{clearTimeout(t);b.remove();T.innerText==l&&(T.innerText='');n=w?n>10?9:n&&n-1:n+1;D()};b.onclick=E;p(F).append(b);t=O(E,1e3*(1+R())*.99**e)}N()};D();N()</script></div>
