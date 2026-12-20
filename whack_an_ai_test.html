@@ -89,8 +89,10 @@ his work in https://leonardoflores.net/.
 	#taper-modal form { float:right }
 	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
 </style>
+<!-- SCRIPT: TOOLS AND MODAL -->
 <script>
 addEventListener("DOMContentLoaded", () => {
+	// HELPERS
 	const $ = id => document.getElementById(id), root = document.documentElement,
 		modal = $("taper-modal"), full = root.requestFullscreen || root.webkitRequestFullscreen,
 		el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text }),
@@ -103,12 +105,12 @@ addEventListener("DOMContentLoaded", () => {
 		about = {};
 	let code = "";
 
-	// Fullscreen: whole page; hidden where browsers don't allow it (iPhone)
+	// FULLSCREEN: WHOLE PAGE; HIDDEN WHERE NOT SUPPORTED (IPHONE)
 	if (full) $("taper-fullscreen").onclick = () => document.fullscreenElement || document.webkitFullscreenElement
 		? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : full.call(root);
 	else $("taper-fullscreen").hidden = true;
 
-	// About: the *** SECTION *** parts of the comment above
+	// ABOUT: SECTIONS OF THE COMMENT ABOVE
 	for (const n of document.head.childNodes) if (n.nodeType == 8 && n.data.includes("*** POEM TITLE ***"))
 		for (let p = n.data.split(/^\*\*\* (.+?)(?: \(.*\))? \*\*\*[ \t]*$/m), i = 1; i < p.length; i += 2) about[p[i]] = p[i + 1];
 	$("taper-info").onclick = () => show("About this poem",
@@ -118,7 +120,7 @@ addEventListener("DOMContentLoaded", () => {
 			return p.length ? [el("h3", key.toLowerCase().replace(/\b\w/g, c => c.toUpperCase())), ...p.map(t => el("p", t))] : [];
 		}));
 
-	// Source: the poem code as the page has it now, then as written in the file when it can be read
+	// SOURCE CODE: POEM CODE AS WRITTEN IN THE FILE
 	for (let n = $("nav").nextSibling; n; n = n.nextSibling)
 		code += n.outerHTML ?? (n.nodeType == 8 ? "<!--" + n.data + "-->" : n.data);
 	if (location.protocol != "file:") fetch(location.href).then(r => r.text()).then(t => {
@@ -127,6 +129,7 @@ addEventListener("DOMContentLoaded", () => {
 	}).catch(() => {});
 	$("taper-view").onclick = () => show("Poem source code", el("h2", "Poem source code"), el("pre", code.trim()));
 
+	// MODAL: CLOSE ON BACKDROP CLICK
 	modal.onclick = e => { if (e.target == modal) modal.close(); };
 });
 </script>
