@@ -157,46 +157,59 @@ license.
         <a href="index.html">Taper #17: Prime</a> <br>
         Fall 2026
     </h1>
-    <div><i>Taper</i> is an online literary journal for computational poetry and literary art published twice yearly by <a href="//badquar.to/">Taperzine</a>.
+    <div><i>Taper</i> is a biannual online literary journal that publishes tiny standalone computational poems in HTML.
     </div>
-    <div>Each issue is edited by a collective. For the seventeenth issue, the editorial collective consisted of <a href="#chang">Angela Chang</a>, <a href="#duvvoori">Kavi Duvvoori</a>, <a href="#flores">Leonardo Flores</a>, <a href="#mar">ϻaᴚ༄</a>, <a href="#rosa">Agustin Rosa</a>, <a href="#shewolfe">Helen Shewolfe Tseng</a>, and <a href="#wu">kathy wu</a>. The editors make all decisions, work with authors, produce each issue, and choose the theme for the next issue; publisher Nick Montfort offers some help at the initial and final stages of the workflow.
+    <div>Our first 16 issues were published by <a href="https://badquar.to/">Bad Quarto</a> and are <a href="https://taper.badquar.to/">available here</a>. Starting with Issue 17, <i>Taper</i> is independently published by the Taper Editorial Collective and published at <a href="https://taperzine.org">taperzine.org</a>.
     </div>
-    <div>Our usual constraint was applied: The core part of each poem—the HTML on the page after the header—can be no more than a tiny 2KB (2048 bytes). The work in this issue is written in HTML5, using ES6. It has been tested across platforms on current-generation browsers, but some of the pieces included may not work on earlier browsers, such as Internet Explorer, or on mobile devices.
+    <div>For the seventeenth issue, the editorial collective consisted of <a href="#chang">Angela Chang</a>, <a href="#duvvoori">Kavi Duvvoori</a>, <a href="#flores">Leonardo Flores</a>, <a href="#mar">ϻaᴚ༄</a>, <a href="#rosa">Agustin Rosa</a>, <a href="#shewolfe">Helen Shewolfe Tseng</a>, and <a href="#wu">Kathy Wu</a>. The editors jointly review submissions, work with authors, design the site and templates, and publish <i>Taper</i>. Editors are unpaid volunteers, and recuse themselves from evaluating their own submissions.
     </div>
-    <div>We encourage readers to view the source code (Ctrl/Command + U) in order to read the artists’ statements as well as the code itself. Be creative when exploring the pieces; some of them are interactive, which you can discover through experimentation or by reading the source code. We invite remixes of published <i>Taper</i> works in future issues.
+    <div>We encourage readers to <b>view the source code</b> (Ctrl/Command + U in most browsers) in order to read the works’ creative statements and poem code.
     </div>
     <div style="text-align:center"><a href="index.html"><i>Taper</i> #17 contents</a></div>
 </header>
 
 <div id="submissions">
     <h2 id="submit">Submissions for Issue #18</h2>
-    <p>All are welcome to submit for possible publication in future issues, but please see the information about our reading periods and the specific calls for each issue. We plan for the information about each N+1<sup>th</sup> issue to be included with the release of the N<sup>th</sup> issue.</p>
+    <p>For <i>Taper</i> #18, we invite submissions in response to the theme “Opt-In.”</p>
+    <p>The number 18 is often associated with legal adulthood and the age of consent, as well as longevity and stability: the Hebrew word for life, חי (chai), has a numerical value of 18; the 18-electron rule of thumb theorizes chemical stability for certain metals; 18-wheeler trucks travel long-haul routes. Visually, 18 suggests a single impulse toward infinity, or a singularity gone sideways.</p>
+    <p>We are in a time of rapid technological change, with developments happening largely without the public’s consent, and at the cost of human and more-than-human life and livelihood. As <i>Taper</i> reaches maturity in our eighteenth issue, we are steeped in conversation around technological evolution and its consequences. What stories of technological progress do we tell, and whose futures do they imagine? What might happen if we traded Ursula K. Le Guin's notion of the solitary spear of innovation for a carrier bag, a vessel for gathering and caring for the collective?</p>
+    <p>Though our core principles remain, the processes for arriving at these works have changed drastically since our first issue. For this issue, we invite works that engage with consent and opting in, that consider long timescales, and that speculate on stable futures in the hands of the people.</p>
 
-    <p>For <i>Taper</i> #18, we invite submissions in response to the theme “<i>TBA</i>.” Here at <i>Taper</i>,.... For our eighteenth issue, which will launch on our new home at <a href="https://taperzine.org">taperzine.org</a>, we welcome computationally poetic explorations with prime numbers, of which 17 is a member (as well as both a Leyland prime and Fermat prime), or works drawing from words that have “prime” as their root, denoting what is first and fundamental (e.g., primal, primordial, primate, primer). Incidentally, there are 17 elementary particles in the Standard Model of physics; the Tarot’s 17th Major Arcana card, The Star; and the 17th letter in the English and Latin alphabets, Q, which might also suggest a Prime Directive. Several of these terms also invoke cultural antecedents and origins (sometimes through a colonial gaze), pointing toward the pasts, ancestral inheritances, and philosophical traditions we revive, forget, or recombine in new arrangements. Works that engage with 17-syllable poetic forms, such as haiku or Allen Ginsberg’s “American Sentence,” are also encouraged.</p>
-
-    <h3>Submission Details</h3>
+    <h3>Submission Guidelines</h3>
+    <p>As a publication that explores constraints and their impact on creativity, we enforce them strictly. Here are the primary constraints:</p>
     <ul style="line-height: 1.5">
-        <li><a href="template.zip">Download our template in a zip file</a> so that you can edit it. After you have it and have unzipped it, edit only two parts of the file: the long comment at the top, which will hold your title, your name, and a creative statement from you, and the very end of the file, where your tiny computational poem is to be placed.
-        </li>
-        <li>All code (in the form of ES6, CSS, and HTML) must be placed between the template’s closing header tag (&lt;/header&gt;) and the closing body tag (&lt;/body&gt;), must be valid HTML5, and must fit within 2KB (2048 bytes).
-        </li>
-        <li>​​After completing your work, please use the <a href="https://validator.w3.org/#validate_by_input">W3C validator</a> to check for warnings and errors. Identifying these errors is essential to ensure the piece functions correctly across different browsers and continues to work well over time. Features that are <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference">supported across browsers</a> may be accepted even if they result in a warning, but there is value in getting work to validate. (An exception is made for using &lt;style&gt; tags within your poem code; please do not modify the template's stylesheet.)
-        </li>
-        <li>Although standard compression and minification can make the source code of many <i>Taper</i> works difficult to understand, we must establish limits on the code's complexity and (lack of) legibility. Consequently, we won’t publish pieces that use exec or regex eval functions.
-        </li>
-        <li>Submissions should not use any external libraries or APIs, nor link to any external resources, including fonts. This is so that pages will be self-contained following <i>Taper</i>’s vision. It also has the practical purpose of allowing all of <i>Taper</i>’s work to be viewed without a network connection, for instance, in a gallery setting.
-        </li>
-        <li>Please follow the spirit of the constraints and avoid bypassing the size limit through techniques such as parsing the comment section to inject assets or content into the code. When in doubt, please reference prior issues and works to see what we have published in the past. This is also helpful when questions arise regarding use of the template.
-        </li>
-        <li>While <i>Taper</i> has prioritized desktop display and interaction, please also check that your work is reasonably viewable on mobile and narrower screen widths.
-        </li>
-        <li>Please refer to this About page for <a href="#license">license</a> terms under which all poems have been and will be released; by submitting to <i>Taper</i> #17, you agree that, if we accept your work, we may release it, copyright by you, under this same short all-permissive license. Since you are submitting the work to us in the provided template, this will be part of your submission.
-        </li>
+        <li><b>Tiny:</b> Each work’s code must be 2048 bytes or less.</li>
+        <li><b>Standalone:</b> Works may not use external libraries, assets (files, images, fonts), or links.</li>
+        <li><b>Computational poems:</b> Poetry and literary art that engage with computational media.</li>
+        <li><b>HTML:</b> Works can only use W3C compliant HTML, CSS, and JavaScript.</li>
     </ul>
-    <h3>Timeline</h3>
-    <p>Submissions for this issue will be accepted until <b>August 17, 2026</b> at <b>11:59 PM AoE</b>. <i>Taper</i> #17 will be published in Fall 2026. There will be no deadline extensions.</p>
+    <p>Works that don’t meet these primary constraints cannot be considered for publication. Keep in mind the following considerations:</p>
+    <ul style="line-height: 1.5">
+        <li><b>Theme:</b> We prioritize works that engage with the issue’s theme.</li>
+        <li><b>Deadlines:</b> We do not extend our deadlines, nor accept late submissions.</li>
+        <li><b>Language:</b> Our working language is English, but we welcome and publish submissions in any language(s) within the range of the editorial collective’s fluency or ability to consider the works in translation.</li>
+        <li><b>Cross-platform compatibility:</b> While <i>Taper</i> prioritizes desktop display and interaction, please check that your work is also reasonably viewable on mobile devices and narrower screens.</li>
+        <li><b>Code Readability:</b> While we encourage minifying code for byte efficiency and understand its impact in readability, we disallow encoded execution techniques because they make code unreadable to humans.</li>
+        <li><b>Transparency:</b> Any use of remixed code from other works needs to be attributed. Uses of AI must be disclosed and described in a brief process statement, described below.</li>
+        <li><b>Constraints</b> are designed to encourage creativity and manage workflow. They are strictly enforced for everyone.</li>
+    </ul>
 
-    <p>We invite submissions for <i>Taper</i> #17 at <b>submit@taperzine.org</b>. Simply attach your work in one zip file containing your HTML files (up to five per author will be considered). You should then receive an email acknowledging our receipt of your work within a few days. </p>
+    <h2>Submission Process</h2>
+    <p><b><a href="template.zip">Download our template</a></b> and follow the instructions in the code documentation. Each <i>Taper</i> submission consists of <b>your work, as an HTML file</b>, including the following in the source code.</p>
+    <ul style="line-height: 1.5">
+        <li><b>A creative statement</b> about your work.</li>
+        <li><b>A process statement</b> which briefly describes your process in creating the work, including:
+            <ul>
+                <li><b>References:</b> Document and attribute any works adapted or referenced.</li>
+                <li><b>AI Use:</b> Describe any use of AI in the creation of your work, including model(s).</li>
+            </ul>
+        </li>
+        <li><b>An author bio</b>, up to 150 words.</li>
+    </ul>
+    <p>After completing your work, use the <a href="https://leo-elo.github.io/tools/taper-code-checker/">Taper Code Checker</a> (or tools of your choice) to check the byte count (UTF-8 encoding), check for HTML compliance with W3C standards. The tool also offers information and recommendations on minification strategies that free up code so you can better realize your creative vision for the work.</p>
+    <p>To submit, email <b>submit@taperzine.org</b> and attach <b>one .zip file</b> containing all of your HTML files (up to 3 works). You should receive an email acknowledging our receipt of your work within a few days.</p>
+    <p>Please refer to this About page for <a href="#license">license</a> terms under which all poems have been and will be released; by submitting to <i>Taper</i> #18, you agree that, if we accept your work, we may release it, copyright by you, under this same short all-permissive license. Since you are submitting the work to us in the provided template, this will be part of your submission.</p>
+    <h3>Submissions for <i>Taper</i> #18 will be accepted until <b>February 18, 2027</b> at <b>11:59 PM AoE (Anywhere on Earth)</b>. <i>Taper</i> #18 will be published in Spring 2027.</h3>
 </div>
 
 <div id="contributors">
