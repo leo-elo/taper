@@ -40,7 +40,6 @@ text, capitalization, and punctuation is consistent across the file.
 
 
 *** POEM TITLE ***
-
 Whack an AI Feature
 
 *** CREATIVE STATEMENT ***
@@ -62,14 +61,15 @@ remain fully human when we are becoming increasingly like cyborgs,
 integrating human and machine parts and activities, as we've done for
 years before AI was released to the public in 2022.
 
+
 *** PROCESS STATEMENT ***
 I created this work by vibe and hand coding it using Qwen 3.6, writing
 all the words and emojis myself, and then refining and size coding it
 using Claude Opus 5.5 medium and manually. I made all the creative
 choices.
 
-*** ARTIST BIO (UP TO 150 WORDS) ***
 
+*** ARTIST BIO ***
 Leonardo Flores is a cyborg creative coder, academic administrator,
 educator, editor, and scholar. Hecho en Puerto Rico. Learn more about
 his work in https://leonardoflores.net/.
@@ -89,7 +89,7 @@ his work in https://leonardoflores.net/.
 	#taper-modal form { float:right }
 	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
 </style>
-<!-- SCRIPT: TOOLS AND MODAL -->
+<!-- HEADER TOOLS AND MODAL -->
 <script>
 addEventListener("DOMContentLoaded", () => {
 	// HELPERS
@@ -105,12 +105,12 @@ addEventListener("DOMContentLoaded", () => {
 		about = {};
 	let code = "";
 
-	// FULLSCREEN: WHOLE PAGE; HIDDEN WHERE NOT SUPPORTED (IPHONE)
+	// FULLSCREEN: WHOLE PAGE; HIDDEN WHERE NOT SUPPORTED
 	if (full) $("taper-fullscreen").onclick = () => document.fullscreenElement || document.webkitFullscreenElement
 		? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : full.call(root);
 	else $("taper-fullscreen").hidden = true;
 
-	// ABOUT: SECTIONS OF THE COMMENT ABOVE
+	// ABOUT MODAL DRAWS FROM AUTHOR STATEMENTS
 	for (const n of document.head.childNodes) if (n.nodeType == 8 && n.data.includes("*** POEM TITLE ***"))
 		for (let p = n.data.split(/^\*\*\* (.+?)(?: \(.*\))? \*\*\*[ \t]*$/m), i = 1; i < p.length; i += 2) about[p[i]] = p[i + 1];
 	$("taper-info").onclick = () => show("About this poem",
@@ -120,7 +120,7 @@ addEventListener("DOMContentLoaded", () => {
 			return p.length ? [el("h3", key.toLowerCase().replace(/\b\w/g, c => c.toUpperCase())), ...p.map(t => el("p", t))] : [];
 		}));
 
-	// SOURCE CODE: POEM CODE AS WRITTEN IN THE FILE
+	// POEM SOURCE CODE
 	for (let n = $("nav").nextSibling; n; n = n.nextSibling)
 		code += n.outerHTML ?? (n.nodeType == 8 ? "<!--" + n.data + "-->" : n.data);
 	if (location.protocol != "file:") fetch(location.href).then(r => r.text()).then(t => {
@@ -129,7 +129,7 @@ addEventListener("DOMContentLoaded", () => {
 	}).catch(() => {});
 	$("taper-view").onclick = () => show("Poem source code", el("h2", "Poem source code"), el("pre", code.trim()));
 
-	// MODAL: CLOSE ON BACKDROP CLICK
+	// CLOSE MODAL
 	modal.onclick = e => { if (e.target == modal) modal.close(); };
 });
 </script>
@@ -144,13 +144,13 @@ addEventListener("DOMContentLoaded", () => {
 		<a href="whack_an_ai.html">"Whack an AI Feature"</a> by
 		<a href="about.html#flores">Leonardo Flores</a>
 	</h1>
-	<!-- TOOLS: SOURCE CODE, ABOUT, FULLSCREEN -->
+	<!-- HEADER TOOLS: SOURCE CODE, ABOUT, FULLSCREEN -->
 	<div id="taper-tools">
 		<button type="button" id="taper-view" aria-label="Poem source code" title="Poem source code">&lt;/&gt;</button>
 		<button type="button" id="taper-info" aria-label="About this poem" title="About this poem">?</button>
 		<button type="button" id="taper-fullscreen" aria-label="Fullscreen" title="Fullscreen">&#x26F6;</button>
 	</div>
-	<!-- MODAL: ABOUT AND SOURCE CODE -->
+	<!-- MODALS: ABOUT AND SOURCE CODE -->
 	<dialog id="taper-modal"><div>
 		<form method="dialog"><button aria-label="Close" title="Close">&#xD7;</button></form>
 		<div id="taper-text"></div>
