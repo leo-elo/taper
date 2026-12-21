@@ -64,7 +64,7 @@ license.
 
 		body {
 			background-color: var(--bodyBg);
-			margin: 3vw 12vw 8vw 12vw;
+			margin: 3vw clamp(3vw, 24vw - 120px, 12vw) 8vw;
 			color: var(--headerFontColor);
 			font-size: 1.2em; /* Taper #17 */
 			font-family: monospace; /* Taper #17 */
@@ -111,7 +111,7 @@ license.
 		#toc {
 			background-color: var(--authorsList);
 			padding-top: 3vh;
-			padding-left: 12vw;
+			padding-left: clamp(3vw, 24vw - 120px, 12vw);
 			padding-bottom: 5vh;
 		}
 
@@ -189,9 +189,9 @@ license.
 		<div style="height: 7vh"></div>
 		<div style="
 				height: 2em;
-				padding-left: 12vw;
+				padding-left: clamp(3vw, 24vw - 120px, 12vw);
 				padding-bottom: 1em;
-				padding-right: 10vw;
+				padding-right: clamp(3vw, 20vw - 100px, 10vw);
 			">
 			published by <a href="../">Taper</a> :
 			<a href="about.html">about <i>Taper </i>#17</a>
