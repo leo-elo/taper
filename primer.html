@@ -168,5 +168,6 @@ A.map((w,i)=>{n=w[0].length;k=Math.round(V[i]*2*n)
 E[i].style.cssText="--v:"+V[i]+";--w:"+W[i]
 E[i].innerHTML="<span style=opacity:"+Math.max(.3+.7*V[i],W[i])+">"+w[0].map((u,j)=>j<k-n?w[1][j]:j<k?"<i>"+u+"</i>":"—").join(" ")+"</span>"+(i||N.some(x=>x)?"":"<u>hold to prime</u>")})},50)
 </script>
+
 </body>
 </html>

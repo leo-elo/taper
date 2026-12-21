@@ -163,6 +163,7 @@ addEventListener("DOMContentLoaded", () => {
 		<div id="taper-text"></div>
 	</dialog>
 </header>
+
 <style>html{background:#eed;color:#423}#P{all:unset;width:100%}#P,#Q{display:block;max-width:21em;margin:4vh auto;line-height:1.9;padding:0 1em}#Q{height:78vh;overflow:hidden;white-space:pre}</style>
 <button id=P>tap to sing</button><div id=Q></div>
 <script>
@@ -203,5 +204,6 @@ n.buffer=b;n.loop=1;n.connect(B).connect(E).connect(M);n.start();
 X.onstatechange=_=>U||(U=1,P.textContent='mute',P.onclick=_=>P.textContent=(M.gain.value^=1)?'mute':'unmute',V());
 onclick=_=>X.resume();
 </script>
+
 </body>
 </html>

@@ -175,5 +175,6 @@ q.onkeypress=v=>v.which!=13
 function R(){q.innerHTML=P.map((t,k)=>`<span contenteditable class=${k==s&&'on'}>${t}</span> `).join``;[...q.children].map((e,k)=>{e.onfocus=_=>{s=k;for(x of q.children)x.className=x==e&&'on'};e.oninput=_=>P[k]=e.textContent});i.hidden=P.length>6;for(b of n.children)b.style.background=b.innerText==r?'#f30':'';A.innerText=(A.disabled=P.length%2<1|P.length<3)?'3, 5 OR 7 PHRASES':'ADD'}
 i.onchange=_=>(v=i.value.trim())&&!P.includes(v)&&!P[6]&&R(s=P.push(v)-1,i.value='')
 R();setInterval(_=>{c<1&&Q[0]&&([T,c,g]=Q.shift());c-->0&&((d=document.createElement('div')).align=g,d.append(T),p.append(d),p.scrollTop=1e9)},400)</script>
+
 </body>
 </html>

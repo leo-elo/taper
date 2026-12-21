@@ -178,11 +178,13 @@ addEventListener("DOMContentLoaded", () => {
 		<div id="taper-text"></div>
 	</dialog>
 </header>
-  <div style="width: 100%;height:96vh;display:flex;justify-content:center;align-items:center; font-size: 14pt">
+
+<div style="width: 100%;height:96vh;display:flex;justify-content:center;align-items:center; font-size: 14pt">
   <div id="poem"><pre id="to"></pre><pre id="in"></pre><pre id="from"></pre></div>
   </div>
 <script>
 let T=[`To the chrysalis,\nturning towards myself.\nTo dream, is to ache.`,`To the chrysalis\nI go. This form now fails me.\nI shall reshape it.`,`To my chrysalis,\nI retreat. Change is coming.\nI must heed its call.`,`To the chrysalis,\nI turn. My respite lies in\ntransfiguration.`],I=[`In the chrysalis,\nmelting away what I was -\nbecoming myself`,`In the chrysalis,\npurging what was made of me.\nOnly I remain`,`In the chrysalis,\nI become primordial.\nNew life flourishes`,`In the chrysalis,\ndissolution of self is \nan ugly process.`],F=[`From the chrysalis,\nI emerge. Wings spread bold and\nbright. Dancing on air.\n`,`From the chrysalis,\ndelicate wings flash bright like\ndiamonds given flight.`,`From the chrysalis,\nwings wet and crumpled. I bask\nin golden sunlight.`,`From the chrysalis,\nI am transfigured. Witness\nmy maiden voyage.`],d=document,p=performance,Q=d.querySelector.bind(d),N=p.now.bind(p),toP=Q("#to"),inP=Q("#in"),frP=Q("#from"),r=Math.random,ch=arr=>arr[r()*arr.length<<0],chnr=(arr,curr)=>ch(arr.filter(x=>x!=curr)),c="abcdefghijklmnopqrstuvwyzABCDEFGHIJKLMNOPQRSTUVWYZ".split(""),rc=()=>ch(c),M=(n,rm)=>Array.from({length:n},()=>1+(r()*rm-rm/2)),si=setInterval,nw;let S=(n,t0,t1,d)=>{n.innerText=t0;let s=N(),iv=si(()=>{nw=N();if(nw-s>=d){clearInterval(iv);n.innerText=t1;return}n.innerText=n.innerText.split("").map(c=>!"\n \t\r".includes(c)&&r()>.5?rc():c).join("")},30)},PM={t:ch(T),i:ch(I),f:ch(F),cx:null,s:function(){let{t:t,i:i,f:f,cx:cx}=this,mul=M(3,.4),tcx=chnr(["t","i","f"],cx),ns;switch(tcx){case"t":ns=chnr(T,t);S(toP,t,ns,P*mul[0]);break;case"i":ns=chnr(I,i);S(inP,i,ns,P*mul[1]);break;case"f":ns=chnr(F,f);S(frP,f,ns,P*mul[2]);break}this.cx=tcx;this[tcx]=ns}},P=2e3;S(toP,PM.t,PM.t,P*1);S(inP,PM.i,PM.i,P*2);S(frP,PM.f,PM.f,P*3);si(()=>{PM.s()},35e3);
 </script>
+
 </body>
 </html>
