@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta property="og:title" content="Kitsune-tsuki">
-	<meta property="og:author" content="Yone Kriney">
 	<meta name="author" content="Yone Kriney">
-	<meta name="description" content="A poem by Yone Kriney for Taper #17">
+	<meta name="description" content="A tiny computational poem by Yone Kriney for Taper #17">
 	<meta property="og:site_name" content="Taper">
 	<meta property="og:type" content="website">
-	<meta property="og:description" content="A poem by Yone Kriney for Taper #17">
+	<meta property="og:description" content="A tiny computational poem by Yone Kriney for Taper #17">
 	<meta property="og:image" content="https://taperzine.org/17/images/kitsune_tsuki.jpg">
 	<meta property="og:url" content="https://taperzine.org/17/kitsune_tsuki.html">
 	<meta name="twitter:card" content="summary_large_image">
 	<title>Kitsune-tsuki (Taper #17)</title>
 
-<!-- “Kitsune-tsuki” Copyright (C) 2026 Yone Kriney
+<!-- "Kitsune-tsuki" Copyright (C) 2026 Yone Kriney
 
 Copying and distribution of this file, with or without modification,
 are permitted in any medium without royalty provided the copyright 
@@ -25,6 +25,24 @@ This is from Taper #17: Prime, Fall 2026:
 
 https://taperzine.org/17/kitsune_tsuki.html
 
+*** BEGIN TEMPLATE INSTRUCTIONS ***
+* All poem code goes between the closing header and closing body
+tags below, and must not exceed 2KB (2048 bytes). Do not place code
+anywhere else in the template.
+* Insert your poem title, creative statement, process statement, and 
+artist bio in the designated areas below, all wrapped to 72 characters,
+and using straight quotes "" and apostrophes '' (no curly quotes).
+* Without removing any template punctuation, insert your author name,
+poem title, and poem filename throughout the template, making sure your
+text, capitalization, and punctuation is consistent across the file.
+* Do not modify the template in any other way.
+*** END TEMPLATE INSTRUCTIONS ***
+
+
+*** POEM TITLE ***
+Kitsune-tsuki
+
+*** CREATIVE STATEMENT ***
 Full text description for the poem:
 
 An animated scrolling poem of two repeating lines. One reads "You have
@@ -157,27 +175,100 @@ existence forever.
 
 This poem is for my Obaba. I miss her very much, and I do have her
 dimples.
+
+
+*** PROCESS STATEMENT ***
+
+
+*** ARTIST BIO ***
+Yone Kriney is a digital access worker, creative code writer, artist,
+and childhood educator based in Philadelphia. They can be found resting
+comfortably at https://yone.house.
+
+
 -->
 
 <style>
-	body { margin:0 ; overflow:hidden }
-	a { color:#eee ; text-decoration:none }
-	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
-		position:relative ; z-index:1000 }
-	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
-		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+	body { margin:0 }
+	#nav, #nav *, #nav ::before, #nav ::after { all:revert }
+	#nav { background-color:#444 ; color:#bbb ; position:relative ; z-index:1000 }
+	#nav > h1 { margin:0 ; font-size:12px ; font-family:monospace ; border-bottom:1px #999 solid ; padding:5px 160px 5px 10px ; line-height:17px }
+	#nav a { color:#eee ; text-decoration:none }
+	#taper-tools { position:absolute ; top:0 ; right:5px ; bottom:1px ; display:flex ; align-items:center }
+	#nav button { min-width:24px ; min-height:24px ; margin-left:5px ; padding:0 ; border:0 ; background:none ; color:#eee ; font:bold 16px monospace ; text-align:center ; cursor:pointer }
+	#taper-modal { box-sizing:border-box ; max-width:min(40em, 100% - 2em) ; max-height:80vh ; padding:10px 20px ; border:1px #000 solid ; font:14px/1.5 monospace }
+	#taper-modal form { float:right }
+	#taper-modal button { color:#444 }
+	#taper-modal pre { white-space:pre-wrap ; overflow-wrap:anywhere }
+	@media (max-width:480px) {
+		#taper-fullscreen { display:none }
+		#nav > h1 { padding-right:10px }
+		#nav > h1::before { content:"" ; float:right ; width:120px ; height:17px }
+		#taper-tools { bottom:auto ; height:27px }
+	}
 </style>
+<!-- HEADER TOOLS AND MODAL -->
+<script>
+addEventListener("DOMContentLoaded", () => {
+	// HELPERS
+	const $ = id => document.getElementById(id), root = document.documentElement,
+		modal = $("taper-modal"),
+		el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text }),
+		paras = text => (text || "").trim().split(/\n\s*\n/).filter(Boolean).map(p => p.replace(/\s+/g, " ")),
+		show = (...nodes) => {
+			nodes = nodes.filter(n => n.textContent);
+			modal.setAttribute("aria-label", nodes[0]?.textContent ?? "");
+			$("taper-text").replaceChildren(...nodes);
+			modal.showModal();
+		},
+		about = {};
+	let code = "";
+
+	// FULLSCREEN: WHOLE PAGE
+	$("taper-fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+
+	// ABOUT MODAL DRAWS FROM AUTHOR STATEMENTS
+	for (const n of document.head.childNodes) if (n.nodeType == 8 && n.data.includes("*** POEM TITLE ***"))
+		for (let p = n.data.split(/^\*\*\* (.+?) \*\*\*[ \t]*$/m), i = 1; i < p.length; i += 2) about[p[i]] = p[i + 1];
+	$("taper-info").onclick = () => show(
+		el("h2", paras(about["POEM TITLE"]).join(" ")),
+		...["Creative Statement", "Process Statement", "Artist Bio"].flatMap(head => {
+			const p = paras(about[head.toUpperCase()]);
+			return p.length ? [el("h3", head), ...p.map(t => el("p", t))] : [];
+		}));
+
+	// POEM SOURCE CODE
+	for (let n = $("nav").nextSibling; n; n = n.nextSibling)
+		code += n.outerHTML ?? (n.nodeType == 8 ? "<!--" + n.data + "-->" : n.data);
+	if (location.protocol != "file:") fetch(location.href).then(r => r.text()).then(t => {
+		const i = t.indexOf("</header>", t.indexOf("<body")), j = t.lastIndexOf("</body>");
+		if (i > -1 && j > i) code = t.slice(i + 9, j);
+	});
+	$("taper-view").onclick = () => show(el("h2", "Poem source code"), el("pre", code.trim()));
+});
+</script>
 </head>
 <body>
-<header id="nav">
+<header id=nav>
 	<h1>
-		<a href="xvii_root.html">&lt;&lt;</a> &nbsp; 
-		<a href="index.html">Taper #17 :
-		Prime</a> : Fall 2026 &nbsp; 
+		<a href="xvii_root.html">&lt;&lt;</a> &nbsp;
+		<a href="index.html">Taper #17:
+		Prime</a>, Fall 2026 &nbsp;
 		<a href="periodical_bug.html">&gt;&gt;</a><br>
-		<a href="kitsune_tsuki.html">“Kitsune-tsuki”</a> by
+		<a href="kitsune_tsuki.html">"Kitsune-tsuki"</a> by
 		<a href="about.html#kriney">Yone Kriney</a>
 	</h1>
+	<!-- HEADER TOOLS: SOURCE CODE, ABOUT, FULLSCREEN -->
+	<div id="taper-tools">
+		<button id="taper-view" aria-label="Poem source code" title="Poem source code">&lt;/&gt;</button>
+		<button id="taper-info" aria-label="About this poem" title="About this poem">?</button>
+		<button id="taper-fullscreen" aria-label="Fullscreen" title="Fullscreen">&#x26F6;</button>
+	</div>
+	<!-- MODALS: ABOUT AND SOURCE CODE -->
+	<dialog id="taper-modal" closedby="any">
+		<form method="dialog"><button aria-label="Close" title="Close">&#xD7;</button></form>
+		<div id="taper-text"></div>
+	</dialog>
 </header>
 
 <style>#s,p{font:1.5em serif}p{margin:0 20px}#s{overflow:hidden;height:70vh;font-size:3vh}#k{transition:.3s linear}#k *{position:absolute;transform-origin:0;translate:0 -50%}</style>
