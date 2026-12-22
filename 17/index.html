@@ -341,7 +341,7 @@ license.
 	<div class="last-divs degrade4" style="height: 0.625vh"></div>
 <!-- Page counts without cookies (goatcounter.com), only on taperzine.org -->
 <script>
-window.goatcounter = { no_onload: location.hostname != "taperzine.org" }
+window.goatcounter = { no_onload: !location.hostname.endsWith("taperzine.org") }
 // Count which works are opened
 for (const a of document.querySelectorAll("#toc a")) a.dataset.goatcounterClick = "open " + a.getAttribute("href")
 </script>
