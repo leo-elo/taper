@@ -86,10 +86,11 @@ FILE NAMING AND SITE STRUCTURE
 - Include only a work's title in the filename, not any subtitle.
 - Use short "slugs" for filenames, two words if possible and not many more
   in any case. Abbreviate the title in a way that makes sense editorially.
+- Each issue's directory has a directory "images" inside it which contains
+  images referred to in the OpenGraph metadata for each poem.
 - The top of the site has a directory "assets" which contains the
-  images referred to in the OpenGraph metadata for each poem, along with
-  the submission template, the Code Checker, the Submission Form, and
-  this guide.
+  submission template, the Code Checker, the Submission Form, and this
+  guide.
 - The image filenames corresponding to each poem are the same as for the
   poem, with the extension ".jpg" instead of ".html"
 - The images are 600×600 and in JPEG format.
@@ -103,7 +104,7 @@ SOCIAL MEDIA CARDS
      poem's author and X is the current issue)
   4. og:site_name (the content is always "Taper")
   5. og:type (the content is always "website")
-  6. og:image (https://taperzine.org/assets/ followed by the image
+  6. og:image (https://taperzine.org/X/images/ followed by the image
      filename)
   7. og:url (https://taperzine.org/X/ followed by the poem filename)
   8. twitter:card (the content is always "summary_large_image")
