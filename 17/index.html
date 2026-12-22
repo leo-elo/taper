@@ -339,6 +339,13 @@ license.
 	<div class="last-divs degrade2" style="height: 2.5vh"></div>
 	<div class="last-divs degrade3" style="height: 1.25vh"></div>
 	<div class="last-divs degrade4" style="height: 0.625vh"></div>
+<!-- Page counts without cookies (goatcounter.com), only on taperzine.org -->
+<script>
+window.goatcounter = { no_onload: location.hostname != "taperzine.org" }
+// Count which works are opened
+for (const a of document.querySelectorAll("#toc a")) a.dataset.goatcounterClick = "open " + a.getAttribute("href")
+</script>
+<script data-goatcounter="https://taperzine.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>
